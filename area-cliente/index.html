@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Área do cliente | STARQIA (ambiente de teste)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--g:#00AA4F;--g2:#007A38;--g3:#4CD87A;--dark:#251B02;--ink:#1a1a1a;--light:#f7f6f2;--grey:#444;--rule:#d9d9d2;--r:10px;--r2:16px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Roboto',sans-serif;color:var(--ink);background:var(--light);min-height:100vh}
+button,input{font-family:'Roboto',sans-serif}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.test{background:#fdecd9;color:#4a2300;font-size:13px;line-height:20px;padding:10px 24px;text-align:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 32px;background:var(--dark)}
+.brand{font-family:'Roboto Slab',serif;font-weight:800;font-size:20px;letter-spacing:.12em;color:#fff;text-decoration:none}
+.top a.back{color:#fff;font-size:14px}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:40px 32px 64px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--g2);text-transform:uppercase}
+h1{font-family:'Roboto Slab',serif;font-weight:700;font-size:30px;line-height:38px;color:var(--dark)}
+.sub{font-size:16px;line-height:26px;color:var(--grey)}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.card{flex:1 1 380px;min-width:0;background:#fff;border:1px solid var(--rule);border-radius:var(--r2);padding:28px;display:flex;flex-direction:column;gap:22px}
+.card.narrow{flex:0 1 460px}
+.field{display:flex;flex-direction:column;gap:8px}
+label,.lbl{font-size:14px;font-weight:700}
+input[type=text],input[type=password]{height:52px;border:2px solid #4a5a50;border-radius:var(--r);padding:0 16px;font-size:16px;color:var(--ink);background:#fff;width:100%}
+.money{display:flex;align-items:center;gap:10px;border:2px solid #4a5a50;border-radius:var(--r);padding:0 16px;background:#fff}
+.money span{font-size:22px;font-weight:700;color:var(--grey)}
+.money input{border:0;height:60px;font-size:28px;font-weight:700;padding:0;flex:1;min-width:0}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.hint{font-size:13px;line-height:20px;color:var(--grey)}
+.btn{height:56px;border:0;border-radius:var(--r);font-size:16px;font-weight:700;background:var(--g2);color:#fff;padding:0 24px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:disabled{background:#d5ddd8;color:#444}
+.btn.ghost{background:#fff;color:var(--dark);border:1px solid #4a5a50;height:46px;font-size:14px}
+.opt{width:100%;text-align:left;padding:14px 16px;border-radius:var(--r);border:2px solid var(--g);background:#f1faf4;color:var(--ink);font-size:15px;line-height:22px}
+.opt b{display:block}
+.opt small{font-size:13px;line-height:20px;color:var(--grey)}
+.dash{height:44px;border:1px dashed #4a5a50;border-radius:var(--r);background:#fff;color:var(--dark);font-size:14px;font-weight:700}
+.note{padding:14px 16px;background:var(--light);border-radius:var(--r);font-size:13px;line-height:20px}
+.ok{background:#dff3e6;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.no{background:#fdecd9;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;color:#4a2300}
+.row{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid #e3e3dc}
+.row span:first-child{font-size:12px;font-weight:500;color:var(--grey)}
+.row span:last-child{font-size:15px;line-height:22px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;background:#dff3e6;padding:4px 8px;border-radius:6px}
+.big{font-family:'Roboto Slab',serif;font-size:38px;line-height:50px;font-weight:700;color:var(--dark)}
+.chk{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:24px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--g2);flex:none}
+.ph{display:flex;align-items:center;gap:12px;font-size:15px;line-height:24px;color:var(--grey)}
+.ph i{width:14px;height:14px;border-radius:50%;border:2px solid #4a5a50;flex:none;background:#fff}
+.ph.on{color:var(--dark);font-weight:700}
+.ph.on i{background:var(--g);border-color:var(--g)}
+.files{display:flex;flex-wrap:wrap;gap:12px}
+.files span{padding:10px 16px;background:#dff3e6;border-radius:var(--r);font-size:14px;font-weight:700}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="test" role="note"><b>Ambiente de teste.</b> Esta é uma simulação: nenhuma nota é emitida e nenhum dado é enviado. Os nomes e CNPJs são fictícios.</div>
+<header class="top"><a class="brand" href="/">STARQIA</a><a class="back" href="/">Voltar ao site</a></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script>
+(function () {
+  // Dados fictícios de demonstração (o repositório é público: nada de cliente real aqui).
+  var DEMO = {
+    cnpj: '12345678000195',
+    empresa: 'EMPRESA DEMONSTRAÇÃO LTDA',
+    tomador: { nome: 'TOMADOR DEMONSTRAÇÃO S.A.', cnpj: '11.222.333/0001-81' },
+    servico: { nome: 'Propaganda e publicidade (17.06.01)', origem: 'Modelo criado a partir de uma nota anterior' },
+    descricao: 'Ref comissões',
+    tax: [
+      ['Código de tributação nacional', '17.06.01.000'],
+      ['NBS', '114061900'],
+      ['ISSQN', 'Tributável, sem retenção'],
+      ['IBS/CBS', 'Não informado (exemplo MEI)'],
+      ['Município de incidência', 'Município do cadastro']
+    ]
+  };
+  var S = { stage: 'login', email: '', senha: '', cnpj: '', result: '', valor: '504,60', desc: DEMO.descricao, conferi: false, codigo: '', phase: 0, addT: false, addS: false };
+  var app = document.getElementById('app');
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(v) { var n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function money(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function mask(d) {
+    if (d.length > 12) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8,12)+'-'+d.slice(12);
+    if (d.length > 8) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8);
+    if (d.length > 5) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5);
+    if (d.length > 2) return d.slice(0,2)+'.'+d.slice(2);
+    return d;
+  }
+  function cnpjOk(d) {
+    if (d.length !== 14 || /^(\d)\1+$/.test(d)) return false;
+    function calc(len) { var s = 0, p = len - 7; for (var i = len; i >= 1; i--) { s += parseInt(d.charAt(len - i), 10) * p--; if (p < 2) p = 9; } var r = s % 11; return r < 2 ? 0 : 11 - r; }
+    return calc(12) === parseInt(d.charAt(12), 10) && calc(13) === parseInt(d.charAt(13), 10);
+  }
+  function rows(list) { return list.map(function (r) { return '<div class="row"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>'; }).join(''); }
+
+  function head(eyebrow, title, sub) {
+    return '<div><div class="eyebrow">' + eyebrow + '</div><h1>' + title + '</h1>' + (sub ? '<p class="sub" style="margin-top:8px">' + sub + '</p>' : '') + '</div>';
+  }
+
+  function viewLogin() {
+    var ok = S.email.trim() && S.senha;
+    return '<div class="cols"><div class="card narrow"><div><h1>Entrar</h1><p class="sub">Área do cliente STARQIA.</p></div>' +
+      '<div class="field"><label for="email">E-mail</label><input id="email" type="text" inputmode="email" placeholder="voce@suaempresa.com.br" value="' + esc(S.email) + '"></div>' +
+      '<div class="field"><label for="senha">Senha</label><input id="senha" type="password" placeholder="Sua senha" value="' + esc(S.senha) + '"></div>' +
+      '<button class="btn" id="go-login"' + (ok ? '' : ' disabled') + '>Entrar</button>' +
+      '<p class="hint">Teste: qualquer e-mail e senha servem. O acesso real será só para clientes cadastrados pelo escritório.</p></div></div>';
+  }
+
+  function viewCnpj() {
+    var full = S.cnpj.length === 14, valid = full && cnpjOk(S.cnpj);
+    var res = '';
+    if (S.result === 'ok') {
+      res = '<div class="ok"><b>Procuração ativa: ' + esc(DEMO.empresa) + '</b><span>A STARQIA pode emitir NFS-e por esta empresa.</span><button class="btn" id="go-form">Continuar para a nota do mês</button></div>';
+    } else if (S.result === 'no') {
+      res = '<div class="no"><b>Não encontramos procuração para este CNPJ</b><span>Sem ela a nota não pode ser emitida. Peça ao escritório as instruções para outorgar a procuração eletrônica à STARQIA e volte aqui depois.</span></div>';
+    }
+    return '<div class="cols"><div class="card narrow"><div><h1>Qual empresa vai emitir?</h1><p class="sub">Informe o CNPJ. A STARQIA confere se tem procuração para emitir por ele.</p></div>' +
+      '<div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" value="' + mask(S.cnpj) + '" style="font-size:18px;letter-spacing:.04em">' +
+      '<span class="hint">' + (full && !valid ? 'CNPJ inválido. Confira os números.' : 'Só números; a máscara é automática. Para testar com procuração, use ' + mask(DEMO.cnpj) + '.') + '</span></div>' +
+      '<button class="btn" id="go-check"' + (valid ? '' : ' disabled') + '>Verificar procuração</button>' + res +
+      '<button class="btn ghost" id="go-back">Voltar ao login</button></div></div>';
+  }
+
+  function viewForm() {
+    var n = num(S.valor), ok = n > 0 && S.desc.trim().length > 0;
+    return head('Passo 1 de 2 · Preencher', 'Nota fiscal do mês', esc(DEMO.empresa) + '. Informe para quem, o serviço, a descrição e o valor. Os impostos a STARQIA preenche.') +
+      '<div class="cols"><div class="card">' +
+      '<div class="field"><div class="lbl">1. Para quem é a nota (tomador)</div><button class="opt" type="button"><b>' + esc(DEMO.tomador.nome) + '</b><small>CNPJ ' + esc(DEMO.tomador.cnpj) + '</small></button>' +
+      '<button class="dash" id="t-add" type="button">' + (S.addT ? 'Fechar' : '+ Outro tomador') + '</button>' +
+      (S.addT ? '<div class="note">Digite o CNPJ do novo tomador. A STARQIA busca os dados e guarda para as próximas notas.</div>' : '') + '</div>' +
+      '<div class="field"><div class="lbl">2. Tipo de serviço</div><button class="opt" type="button"><b>' + esc(DEMO.servico.nome) + '</b><small>' + esc(DEMO.servico.origem) + '</small></button>' +
+      '<button class="dash" id="s-add" type="button">' + (S.addS ? 'Fechar' : '+ Outro tipo de serviço') + '</button>' +
+      (S.addS ? '<div class="note">Envie o XML de uma nota já emitida com esse serviço. A STARQIA lê os códigos, cria o tipo de serviço e o escritório confere antes do primeiro uso.</div>' : '') + '</div>' +
+      '<div class="field"><label for="desc">3. Descrição na nota</label><input id="desc" type="text" placeholder="Descreva o serviço" value="' + esc(S.desc) + '"></div>' +
+      '<div class="field"><label for="valor">4. Valor</label><div class="money"><span>R$</span><input id="valor" type="text" inputmode="decimal" placeholder="0,00" value="' + esc(S.valor) + '"></div></div>' +
+      '<button class="btn" id="go-review"' + (ok ? '' : ' disabled') + '>Revisar a nota</button></div>' +
+      '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="eyebrow">Tributação automática</span><span class="tag">TRAVADO</span></div>' +
+      '<p class="sub" style="font-size:14px;line-height:22px">O cliente não mexe aqui. Os códigos vêm do tipo de serviço escolhido, copiados de uma nota que já foi emitida.</p><div>' + rows(DEMO.tax) + '</div></div></div>';
+  }
+
+  function viewReview() {
+    var n = num(S.valor), ok = S.conferi && S.codigo.length === 6;
+    var r = [['Quem emite', DEMO.empresa + ' · CNPJ ' + mask(DEMO.cnpj)], ['Para quem', DEMO.tomador.nome + ' · CNPJ ' + DEMO.tomador.cnpj], ['Tipo de serviço', DEMO.servico.nome], ['Descrição na nota', S.desc]];
+    return head('Passo 2 de 2 · Conferir e autorizar', 'Confira a nota antes de emitir', 'Nada foi emitido ainda. Se algo estiver errado, volte e corrija.') +
+      '<div class="cols"><div class="card"><div class="eyebrow">Nota a emitir</div><div class="big">R$ ' + money(n) + '</div><div>' + rows(r) + '</div>' +
+      '<div class="eyebrow" style="margin-top:4px">Tributação (automática)</div><div>' + rows(DEMO.tax) + '</div></div>' +
+      '<div class="card"><div style="font-family:\'Roboto Slab\',serif;font-size:19px;font-weight:700">Confira antes de emitir</div>' +
+      '<label class="chk"><input type="checkbox" id="conferi"' + (S.conferi ? ' checked' : '') + '><span>Conferi tomador, serviço, descrição e valor. Estão corretos.</span></label>' +
+      '<div class="field"><label for="codigo">Código do app autenticador</label><input id="codigo" type="text" inputmode="numeric" maxlength="6" placeholder="6 dígitos" value="' + esc(S.codigo) + '" style="font-size:20px;letter-spacing:.3em"><span class="hint">Teste: qualquer número de 6 dígitos serve.</span></div>' +
+      '<button class="btn" id="go-auth"' + (ok ? '' : ' disabled') + '>Autorizar emissão</button>' +
+      '<button class="btn ghost" id="go-edit">Voltar e corrigir</button><p class="hint">Em produção, a nota só será emitida depois deste botão.</p></div></div>';
+  }
+
+  var LABELS = ['Nota montada com os dados informados', 'Assinada com o certificado', 'Enviada à Sefin Nacional', 'NFS-e autorizada', 'Cópia enviada por e-mail'];
+  function viewDone() {
+    var done = S.phase >= LABELS.length;
+    return head('Emissão simulada', done ? 'Simulação concluída.' : 'Simulando a emissão…', 'Nenhuma nota real foi emitida.') +
+      '<div class="card"><div style="display:flex;flex-direction:column;gap:10px">' + LABELS.map(function (l, i) { return '<div class="ph' + (S.phase > i ? ' on' : '') + '"><i></i><span>' + l + '</span></div>'; }).join('') + '</div>' +
+      (done ? '<div class="files"><span>XML da NFS-e</span><span>PDF da nota (DANFSE)</span></div><p class="hint">No sistema real, os dois arquivos ficam guardados aqui e seguem para o e-mail do cliente.</p>' : '') +
+      '<div><button class="btn ghost" id="go-reset" style="display:inline-flex">Refazer o teste</button></div></div>';
+  }
+
+  function render(focusId, caret) {
+    var v = { login: viewLogin, cnpj: viewCnpj, form: viewForm, review: viewReview, done: viewDone }[S.stage]();
+    app.innerHTML = v;
+    if (focusId) {
+      var el = document.getElementById(focusId);
+      if (el) { el.focus(); try { el.setSelectionRange(caret, caret); } catch (e) {} }
+    }
+  }
+  function on(id, fn) { var e = document.getElementById(id); if (e) e.onclick = fn; }
+  function bind(id, key, clean) {
+    var e = document.getElementById(id);
+    if (!e) return;
+    e.oninput = function () {
+      var raw = e.value, val = clean ? clean(raw) : raw;
+      S[key] = val;
+      if (key === 'cnpj') S.result = '';
+      var pos = key === 'cnpj' ? mask(S.cnpj).length : Math.min(e.selectionStart, val.length);
+      render(id, pos);
+      wire();
+    };
+  }
+  function wire() {
+    bind('email', 'email'); bind('senha', 'senha'); bind('desc', 'desc');
+    bind('cnpj', 'cnpj', function (t) { return t.replace(/\D/g, '').slice(0, 14); });
+    bind('valor', 'valor', function (t) { return t.replace(/[^0-9.,]/g, ''); });
+    bind('codigo', 'codigo', function (t) { return t.replace(/\D/g, '').slice(0, 6); });
+    var c = document.getElementById('conferi');
+    if (c) c.onchange = function () { S.conferi = c.checked; render('conferi'); wire(); };
+    function go(fn) { return function () { fn(); render(); wire(); window.scrollTo(0, 0); }; }
+    on('go-login', go(function () { S.stage = 'cnpj'; }));
+    on('go-back', go(function () { S.stage = 'login'; S.senha = ''; S.cnpj = ''; S.result = ''; }));
+    on('go-check', go(function () { S.result = S.cnpj === DEMO.cnpj ? 'ok' : 'no'; }));
+    on('go-form', go(function () { S.stage = 'form'; }));
+    on('t-add', function () { S.addT = !S.addT; render('t-add'); wire(); });
+    on('s-add', function () { S.addS = !S.addS; render('s-add'); wire(); });
+    on('go-review', go(function () { S.stage = 'review'; S.conferi = false; S.codigo = ''; }));
+    on('go-edit', go(function () { S.stage = 'form'; }));
+    on('go-auth', function () {
+      S.stage = 'done'; S.phase = 0; render(); wire(); window.scrollTo(0, 0);
+      [1, 2, 3, 4, 5].forEach(function (p) { setTimeout(function () { S.phase = p; if (S.stage === 'done') { render(); wire(); } }, p * 700); });
+    });
+    on('go-reset', go(function () { S.stage = 'form'; S.phase = 0; S.conferi = false; S.codigo = ''; }));
+  }
+  render(); wire();
+})();
+</script>
+</body>
+</html>
