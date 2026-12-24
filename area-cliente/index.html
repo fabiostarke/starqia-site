@@ -59,6 +59,39 @@ input[type=text],input[type=password]{height:52px;border:2px solid #4a5a50;borde
 .files{display:flex;flex-wrap:wrap;gap:12px}
 .files span{padding:10px 16px;background:#dff3e6;border-radius:var(--r);font-size:14px;font-weight:700}
 .sr{position:absolute;left:-9999px}
+.nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.nav button{height:44px;padding:0 12px;border:1px solid transparent;border-radius:var(--r);background:none;color:var(--dark);font-size:14px;font-weight:700}
+.nav button:hover{background:#fff;border-color:var(--rule)}
+.nav button[aria-current]{background:var(--dark);color:#fff}
+.nav .out{margin-left:auto;font-weight:500}
+.arq{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+.tipos{display:flex;flex-direction:column;gap:4px}
+.tipos .eyebrow{margin:12px 0 4px}
+.tipos button{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border:0;border-radius:var(--r);background:none;text-align:left;font-size:15px;color:var(--ink)}
+.tipos button:hover{background:#ecebe4}
+.tipos button[aria-pressed=true]{background:#dff3e6;font-weight:700}
+.tipos i{font-style:normal;font-size:13px;color:var(--grey)}
+.busca{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.busca .field{flex:1 1 220px}
+.busca .btn{height:52px}
+select,input[type=date]{height:52px;border:2px solid #4a5a50;border-radius:var(--r);padding:0 14px;font:16px 'Roboto',sans-serif;color:var(--ink);background:#fff;width:100%}
+select:focus{outline:3px solid var(--g);outline-offset:2px}
+input[type=file]{width:100%;font-size:15px;padding:14px;border:1px dashed #4a5a50;border-radius:var(--r);background:#fff}
+.doc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #e3e3dc}
+.doc>div:first-child{flex:1 1 260px;min-width:0}
+.doc b{display:block;font-size:15px;line-height:22px;overflow-wrap:anywhere}
+.doc small{font-size:13px;line-height:20px;color:var(--grey)}
+.doc .acts{display:flex;align-items:center;gap:12px}
+.doc .btn{padding:0 16px}
+.tag.off{background:#ecebe4;color:#444}
+.prog{height:12px;border-radius:6px;background:#ecebe4;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g)}
+.passo{display:flex;gap:14px;align-items:flex-start}
+.passo .n{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #4a5a50;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.passo.feito .n{background:var(--g2);border-color:var(--g2);color:#fff}
+.tag.warn{background:#fdecd9;color:#4a2300}
+.tag.bad{background:#fbdcd8;color:#6b1208}
+@media(max-width:760px){.nav{display:grid;grid-template-columns:1fr 1fr}.nav button{height:auto;min-height:44px;padding:6px 10px;text-align:left;background:#fff;border-color:var(--rule)}.nav .out{margin-left:0}.wrap{padding:28px 16px 48px}.top{padding:16px}.card{padding:20px}.arq{grid-template-columns:minmax(0,1fr)}.tipos{flex-direction:row;flex-wrap:wrap}.tipos .eyebrow{display:none}.tipos button{border:1px solid var(--rule);background:#fff}}
 </style>
 </head>
 <body>
@@ -83,7 +116,45 @@ input[type=text],input[type=password]{height:52px;border:2px solid #4a5a50;borde
       ['Município de incidência', 'Município do cadastro']
     ]
   };
-  var S = { stage: 'login', email: '', senha: '', cnpj: '', result: '', valor: '504,60', desc: DEMO.descricao, conferi: false, codigo: '', phase: 0, addT: false, addS: false };
+  // Arquivo permanente: documentos que valem para a vida da empresa, sem competência.
+  var TIPOS = [['contrato', 'Contrato social'], ['socios', 'Sócios'], ['certificado', 'Certificados digitais'], ['procuracao', 'Procurações'], ['certidao', 'Certidões'], ['outros', 'Outros']];
+  var AVISO_DIAS = 30, MAX_MB = 20;
+  function dia(delta) { var d = new Date(); d.setDate(d.getDate() + delta); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function docsDemo() {
+    return [
+      { tipo: 'contrato', nome: 'Contrato social consolidado (exemplo).pdf', em: dia(-400), validade: '', por: 'STARQIA' },
+      { tipo: 'procuracao', nome: 'Procuração eletrônica (exemplo).pdf', em: dia(-200), validade: dia(165), por: 'STARQIA' },
+      { tipo: 'certificado', nome: 'Comprovante do certificado A1 (exemplo).pdf', em: dia(-345), validade: dia(20), por: 'Cliente' },
+      { tipo: 'certidao', nome: 'Certidão negativa federal (exemplo).pdf', em: dia(-190), validade: dia(-10), por: 'STARQIA' }
+    ];
+  }
+  var P = {};
+  function zeraAreas() {
+    P = {
+      dadosOk: false, alvo: -1, erro: '', msg: '', envios: [],
+      pend: [
+        { nome: 'Extrato bancário do mês', obs: 'Conta corrente, em PDF ou OFX', prazo: dia(-2), st: 'pendente' },
+        { nome: 'Notas de despesas do mês', obs: 'Aluguel, energia, internet e outras', prazo: dia(5), st: 'pendente' },
+        { nome: 'Relatório de vendas no cartão', obs: 'Baixe no site da maquininha', prazo: dia(5), st: 'analise' },
+        { nome: 'Comprovante de pagamento do imposto', obs: 'Guia do mês anterior', prazo: dia(-8), st: 'conferido' }
+      ],
+      proc: [
+        { nome: 'Receita Federal (e-CAC)', uso: 'Declarações, situação fiscal e parcelamentos', st: 'ativa', ate: dia(165) },
+        { nome: 'eSocial', uso: 'Folha de pagamento e eventos dos funcionários', st: 'falta', ate: '' },
+        { nome: 'FGTS Digital', uso: 'Guias do FGTS', st: 'falta', ate: '' },
+        { nome: 'Secretaria da Fazenda do estado', uso: 'ICMS e situação estadual', st: 'falta', ate: '' },
+        { nome: 'Prefeitura', uso: 'ISS e cadastro municipal', st: 'falta', ate: '' }
+      ],
+      procSel: -1, procAte: '',
+      bancos: [{ nome: 'Banco Exemplo A', em: '' }, { nome: 'Banco Exemplo B', em: '' }, { nome: 'Cooperativa Exemplo C', em: '' }],
+      bancoSel: -1, aceito: false
+    };
+  }
+  zeraAreas();
+  var A = {};
+  function zeraArquivo() { A = { docs: docsDemo(), tipo: '', busca: '', add: false, files: [], novoTipo: '', validade: '', erro: '', msg: '' }; }
+  zeraArquivo();
+  var S = { nf: 'cnpj', stage: 'login', email: '', senha: '', cnpj: '', result: '', valor: '504,60', desc: DEMO.descricao, conferi: false, codigo: '', phase: 0, addT: false, addS: false };
   var app = document.getElementById('app');
 
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -170,9 +241,198 @@ input[type=text],input[type=password]{height:52px;border:2px solid #4a5a50;borde
       '<div><button class="btn ghost" id="go-reset" style="display:inline-flex">Refazer o teste</button></div></div>';
   }
 
+  function norm(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function tipoNome(id) { return TIPOS.filter(function (t) { return t[0] === id; })[0][1]; }
+  function dataBr(iso) { return iso.split('-').reverse().join('/'); }
+  function situacao(d) {
+    if (!d.validade) return '';
+    if (d.validade < dia(0)) return '<span class="tag bad">VENCIDO</span>';
+    if (d.validade <= dia(AVISO_DIAS)) return '<span class="tag warn">VENCE EM BREVE</span>';
+    return '<span class="tag">EM DIA</span>';
+  }
+  function docsFiltrados() {
+    var q = norm(A.busca.trim());
+    return A.docs.filter(function (d) { return (!A.tipo || d.tipo === A.tipo) && (!q || norm(d.nome + ' ' + tipoNome(d.tipo)).indexOf(q) >= 0); });
+  }
+  var AREAS = [['onboarding', 'Onboarding'], ['nf', 'Emitir NFS-e'], ['pendencias', 'Envio de documentos'], ['arquivo', 'Arquivo permanente'], ['procuracoes', 'Procurações eletrônicas'], ['openfinance', 'Open Finance']];
+  function areaAtual() { return AREAS.some(function (a) { return a[0] === S.stage; }) ? S.stage : 'nf'; }
+  function irPara(area) {
+    if (area === areaAtual()) return;
+    if (areaAtual() === 'nf') S.nf = S.stage;
+    S.stage = area === 'nf' ? S.nf : area;
+    P.msg = P.erro = A.msg = ''; P.procSel = P.bancoSel = -1; P.aceito = false;
+  }
+  function viewNav() {
+    var n = P.pend.filter(function (d) { return d.st === 'pendente'; }).length;
+    return '<nav class="nav" aria-label="Área do cliente">' + AREAS.map(function (a) {
+      return '<button type="button" data-area="' + a[0] + '"' + (a[0] === areaAtual() ? ' aria-current="page"' : '') + '>' + a[1] + (a[0] === 'pendencias' && n ? ' (' + n + ')' : '') + '</button>';
+    }).join('') + '<button type="button" class="out" id="nav-out">Sair</button></nav>';
+  }
+  function tag(cls, t) { return '<span class="tag ' + cls + '">' + t + '</span>'; }
+  function aviso() { return (P.msg ? '<div class="ok" role="status">' + esc(P.msg) + '</div>' : '') + (P.erro ? '<div class="no" role="alert">' + esc(P.erro) + '</div>' : ''); }
+  function linha(b, small, acts) { return '<div class="doc"><div><b>' + b + '</b><small>' + small + '</small></div><div class="acts">' + acts + '</div></div>'; }
+
+  function passos() {
+    function tem(tipo) { return A.docs.some(function (d) { return d.tipo === tipo && (!d.validade || d.validade >= dia(0)); }); }
+    return [
+      ['Confirmar os dados da empresa', DEMO.empresa + ' · CNPJ ' + mask(DEMO.cnpj), P.dadosOk, ''],
+      ['Guardar o contrato social', 'No Arquivo permanente', tem('contrato'), 'arquivo'],
+      ['Ter um certificado digital válido', 'O comprovante fica no Arquivo permanente', tem('certificado'), 'arquivo'],
+      ['Indicar as procurações eletrônicas', 'Para a STARQIA acessar os órgãos em nome da empresa', P.proc.every(function (d) { return d.st !== 'falta'; }), 'procuracoes'],
+      ['Conectar uma conta bancária', 'Para os extratos chegarem sozinhos', P.bancos.some(function (d) { return d.em; }), 'openfinance'],
+      ['Enviar os documentos pedidos', 'Sem pendências em aberto', P.pend.every(function (d) { return d.st !== 'pendente'; }), 'pendencias']
+    ];
+  }
+  function viewOnboarding() {
+    var l = passos(), f = l.filter(function (x) { return x[2]; }).length;
+    return head(esc(DEMO.empresa), 'Onboarding', f === l.length ? 'Tudo pronto. A empresa está configurada.' : 'Conclua os passos abaixo para a STARQIA começar a cuidar da sua empresa.') +
+      '<div class="card" style="flex:none"><div class="field"><div class="lbl">' + f + ' de ' + l.length + ' passos concluídos</div><div class="prog" aria-hidden="true"><i style="width:' + Math.round(f / l.length * 100) + '%"></i></div></div><div>' +
+      l.map(function (x, i) {
+        return '<div class="doc"><div class="passo' + (x[2] ? ' feito' : '') + '"><span class="n" aria-hidden="true">' + (x[2] ? '✓' : i + 1) + '</span><div><b>' + x[0] + '</b><small>' + esc(x[1]) + '</small></div></div><div class="acts">' +
+          (x[2] ? tag('', 'CONCLUÍDO') : x[3] ? '<button class="btn ghost" type="button" data-area="' + x[3] + '" aria-label="Abrir: ' + x[0] + '">Abrir</button>' : '<button class="btn ghost" type="button" id="dados-ok">Confirmar</button>') + '</div></div>';
+      }).join('') + '</div></div>';
+  }
+
+  function viewPendencias() {
+    var T = { pendente: ['warn', 'PENDENTE'], analise: ['off', 'EM ANÁLISE'], conferido: ['', 'CONFERIDO'] };
+    var n = P.pend.filter(function (d) { return d.st === 'pendente'; }).length;
+    return head(esc(DEMO.empresa), 'Envio de documentos e pendências', n ? 'A STARQIA está esperando ' + n + (n === 1 ? ' documento.' : ' documentos.') : 'Nenhuma pendência em aberto.') + aviso() +
+      '<input id="p-file" type="file" multiple hidden>' +
+      '<div class="card" style="flex:none"><div><div class="lbl" style="font-size:17px;padding-bottom:14px">Pedidos da STARQIA</div>' +
+      P.pend.map(function (d, i) {
+        var atras = d.st === 'pendente' && d.prazo < dia(0);
+        return linha(esc(d.nome), esc(d.obs) + ' · prazo ' + dataBr(d.prazo), (atras ? tag('bad', 'ATRASADO') : tag(T[d.st][0], T[d.st][1])) + (d.st === 'pendente' ? '<button class="btn ghost" type="button" id="env-' + i + '" data-enviar="' + i + '" aria-label="Enviar ' + esc(d.nome) + '">Enviar</button>' : ''));
+      }).join('') + '</div></div>' +
+      '<div class="card" style="flex:none"><div class="busca" style="justify-content:space-between;align-items:center"><div style="flex:1 1 260px"><div class="lbl" style="font-size:17px">Enviar outros documentos</div><p class="hint">Vários de uma vez, até ' + MAX_MB + ' MB cada. Não precisa classificar: a STARQIA organiza.</p></div><button class="btn" type="button" id="env-livre" data-enviar="-1">Escolher arquivos</button></div>' +
+      (P.envios.length ? '<div>' + P.envios.map(function (d, i) { return linha(esc(d.nome), esc(d.ref) + ' · enviado em ' + dataBr(d.em), tag('off', 'EM ANÁLISE') + '<button class="btn ghost" type="button" data-envio="' + i + '" aria-label="Baixar ' + esc(d.nome) + '">Baixar</button>'); }).join('') + '</div>' : '') +
+      '<p class="hint">Teste: nada é enviado de verdade. Os arquivos ficam só nesta aba.</p></div>';
+  }
+  function enviar(files) {
+    if (!files.length) return;
+    var grande = files.filter(function (f) { return f.size > MAX_MB * 1048576; });
+    P.msg = ''; P.erro = grande.length ? 'Passa de ' + MAX_MB + ' MB: ' + grande.map(function (f) { return f.name; }).join(', ') : '';
+    if (P.erro) return;
+    var d = P.pend[P.alvo];
+    P.envios = files.map(function (f) { return { nome: f.name, ref: d ? d.nome : 'Envio avulso', em: dia(0), file: f }; }).concat(P.envios);
+    if (d) d.st = 'analise';
+    P.msg = (files.length === 1 ? 'Documento recebido.' : files.length + ' documentos recebidos.') + ' A STARQIA vai conferir.';
+  }
+
+  function viewProcuracoes() {
+    return head(esc(DEMO.empresa), 'Procurações eletrônicas', 'Indique em quais órgãos a empresa já autorizou a STARQIA. O escritório confere antes de marcar como ativa.') + aviso() +
+      '<div class="card" style="flex:none"><div>' + P.proc.map(function (d, i) {
+        var st = d.st === 'ativa' ? (d.ate && d.ate < dia(0) ? tag('bad', 'VENCIDA') : tag('', 'ATIVA')) : d.st === 'conferir' ? tag('off', 'EM CONFERÊNCIA') : tag('warn', 'FALTA INDICAR');
+        return linha(esc(d.nome), esc(d.uso) + (d.ate ? ' · validade ' + dataBr(d.ate) : ''), st + (d.st === 'falta' && P.procSel !== i ? '<button class="btn ghost" type="button" id="proc-' + i + '" data-proc="' + i + '" aria-label="Já autorizei: ' + esc(d.nome) + '">Já autorizei</button>' : '')) +
+          (P.procSel === i ? '<div class="note" style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px"><div class="field"><label for="proc-ate">Validade da procuração</label><input id="proc-ate" type="date" min="' + dia(0) + '" value="' + esc(P.procAte) + '"><span class="hint">Está no comprovante do órgão. Se não souber, deixe em branco.</span></div>' +
+            '<div class="acts" style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" id="proc-ok">Indicar</button><button class="btn ghost" type="button" id="proc-no" style="height:56px">Cancelar</button></div></div>' : '');
+      }).join('') + '</div><div class="note"><b>Ainda não autorizou?</b> Peça ao escritório o passo a passo do órgão. A STARQIA nunca pede a sua senha do gov.br.</div></div>';
+  }
+
+  function viewOpenFinance() {
+    return head(esc(DEMO.empresa), 'Conexão Open Finance', 'Conecte as contas da empresa e os extratos chegam sozinhos para a contabilidade.') + aviso() +
+      '<div class="card" style="flex:none"><div>' + P.bancos.map(function (d, i) {
+        return linha(esc(d.nome), d.em ? 'Conectado em ' + dataBr(d.em) + ' · somente leitura' : 'Não conectado', d.em ? tag('', 'CONECTADO') + '<button class="btn ghost" type="button" id="banco-' + i + '" data-desconectar="' + i + '" aria-label="Desconectar ' + esc(d.nome) + '">Desconectar</button>' : P.bancoSel === i ? '' : '<button class="btn ghost" type="button" id="banco-' + i + '" data-banco="' + i + '" aria-label="Conectar ' + esc(d.nome) + '">Conectar</button>') +
+          (P.bancoSel === i ? '<div class="note" style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px"><div><b>O que a STARQIA vai ver:</b> saldos e extratos desta conta.<br><b>O que ela não pode fazer:</b> pagar, transferir ou contratar qualquer coisa.</div>' +
+            '<label class="chk"><input type="checkbox" id="banco-aceito"' + (P.aceito ? ' checked' : '') + '><span>Autorizo o compartilhamento dos extratos com a STARQIA.</span></label>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" id="banco-ok"' + (P.aceito ? '' : ' disabled') + '>Continuar no banco</button><button class="btn ghost" type="button" id="banco-no" style="height:56px">Cancelar</button></div><span class="hint">No sistema real, a senha é digitada só no site ou app do banco. Neste teste a conexão é simulada.</span></div>' : '');
+      }).join('') + '</div><p class="hint">Você pode desconectar quando quiser.</p></div>';
+  }
+
+  function viewAdd() {
+    return '<div class="card" style="flex:none"><div class="lbl" style="font-size:17px">Adicionar documentos</div>' +
+      '<div class="field"><label for="a-files">Arquivos</label><input id="a-files" type="file" multiple>' +
+      '<span class="hint">' + (A.files.length ? 'Selecionado: ' + esc(A.files.map(function (f) { return f.name; }).join(', ')) : 'Pode escolher vários de uma vez, até ' + MAX_MB + ' MB cada.') + '</span></div>' +
+      '<div class="field"><label for="a-tipo">Tipo de documento</label><select id="a-tipo"><option value="">Escolha o tipo</option>' +
+      TIPOS.map(function (t) { return '<option value="' + t[0] + '"' + (A.novoTipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label for="a-val">Validade (se houver)</label><input id="a-val" type="date" value="' + esc(A.validade) + '"></div>' +
+      (A.novoTipo === 'certificado' ? '<div class="note"><b>Nunca escreva a senha do certificado</b> no nome do arquivo nem em outro documento.</div>' : '') +
+      (A.erro ? '<div class="no" role="alert">' + esc(A.erro) + '</div>' : '') +
+      '<button class="btn" id="a-save" type="button">Guardar</button><button class="btn ghost" id="a-cancel" type="button">Cancelar</button></div>';
+  }
+  function viewArquivo() {
+    var lista = docsFiltrados();
+    function item(id, nome) {
+      var n = A.docs.filter(function (d) { return !id || d.tipo === id; }).length;
+      return '<button type="button" id="tipo-' + (id || 'todos') + '" data-tipo="' + id + '" aria-pressed="' + (A.tipo === id) + '"><span>' + nome + '</span><i>' + n + '</i></button>';
+    }
+    return head(esc(DEMO.empresa), 'Arquivo permanente', 'Os documentos que valem para a vida toda da empresa, sempre à mão. Os documentos do mês não entram aqui.') +
+      '<div class="arq"><div class="tipos" role="group" aria-label="Filtrar por tipo de documento">' + item('', 'Todos') + '<div class="eyebrow">Tipos de documento</div>' + TIPOS.map(function (t) { return item(t[0], t[1]); }).join('') + '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:20px;min-width:0">' +
+      (A.msg ? '<div class="ok" role="status">' + esc(A.msg) + '</div>' : '') +
+      (A.add ? viewAdd() : '') +
+      '<div class="card" style="flex:none"><div class="busca"><div class="field"><label for="busca">Buscar por</label><input id="busca" type="text" placeholder="Nome do documento" value="' + esc(A.busca) + '"></div>' +
+      (A.busca || A.tipo ? '<button class="btn ghost" id="a-limpar" type="button" style="height:52px">Limpar</button>' : '') +
+      (A.add ? '' : '<button class="btn" id="a-add" type="button">Adicionar</button>') + '</div>' +
+      '<div><div class="lbl" style="font-size:17px;padding-bottom:14px">' + (A.tipo ? tipoNome(A.tipo) : 'Todos') + '</div>' +
+      (lista.length ? lista.map(function (d) {
+        return '<div class="doc"><div><b>' + esc(d.nome) + '</b><small>' + tipoNome(d.tipo) + ' · guardado em ' + dataBr(d.em) + ' por ' + esc(d.por) + (d.validade ? ' · validade ' + dataBr(d.validade) : '') + '</small></div>' +
+          '<div class="acts">' + situacao(d) + '<button class="btn ghost" type="button" data-baixar="' + A.docs.indexOf(d) + '" aria-label="Baixar ' + esc(d.nome) + '">Baixar</button></div></div>';
+      }).join('') : '<p class="sub">Nenhum documento encontrado.</p>') + '</div>' +
+      '<p class="hint">Teste: o que você adicionar fica só nesta aba e some ao sair ou recarregar.</p></div></div></div>';
+  }
+  function baixar(d) {
+    var blob = d.file || new Blob(['Documento fictício do ambiente de teste STARQIA: ' + d.nome], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'), url = URL.createObjectURL(blob);
+    a.href = url; a.download = d.file ? d.nome : d.nome.replace(/\.pdf$/, '.txt');
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }
+  function guardar() {
+    var grande = A.files.filter(function (f) { return f.size > MAX_MB * 1048576; });
+    A.erro = !A.files.length ? 'Escolha pelo menos um arquivo.' : grande.length ? 'Passa de ' + MAX_MB + ' MB: ' + grande.map(function (f) { return f.name; }).join(', ') : !A.novoTipo ? 'Escolha o tipo de documento.' : '';
+    if (A.erro) return;
+    var novos = A.files.map(function (f) { return { tipo: A.novoTipo, nome: f.name, em: dia(0), validade: A.validade, por: 'Cliente', file: f }; });
+    A.docs = novos.concat(A.docs);
+    A.msg = novos.length === 1 ? 'Documento guardado.' : novos.length + ' documentos guardados.';
+    A.tipo = A.novoTipo; A.busca = ''; A.add = false; A.files = []; A.novoTipo = ''; A.validade = '';
+  }
+  function wireAreas(go) {
+    function redo(id) { render(id); wire(); }
+    function cada(attr, fn) { app.querySelectorAll('[data-' + attr + ']').forEach(function (b) { b.onclick = function () { fn(b.getAttribute('data-' + attr)); }; }); }
+    app.querySelectorAll('[data-area]').forEach(function (b) { b.onclick = go(function () { irPara(b.getAttribute('data-area')); }); });
+    on('dados-ok', function () { P.dadosOk = true; redo(); });
+    var f = document.getElementById('p-file');
+    cada('enviar', function (i) { P.alvo = +i; f.click(); });
+    if (f) f.onchange = function () { enviar(Array.prototype.slice.call(f.files)); redo('env-livre'); };
+    cada('envio', function (i) { baixar(P.envios[+i]); });
+    cada('proc', function (i) { P.procSel = +i; P.procAte = ''; P.msg = ''; redo('proc-ate'); });
+    var d = document.getElementById('proc-ate');
+    if (d) d.onchange = function () { P.procAte = d.value; };
+    on('proc-no', function () { var i = P.procSel; P.procSel = -1; P.erro = ''; redo('proc-' + i); });
+    on('proc-ok', function () {
+      P.erro = P.procAte && P.procAte < dia(0) ? 'Essa procuração já venceu. Confira a data ou faça uma nova.' : '';
+      if (P.erro) return redo('proc-ate');
+      var x = P.proc[P.procSel]; x.st = 'conferir'; x.ate = P.procAte; P.procSel = -1;
+      P.msg = x.nome + ': indicada. A STARQIA vai conferir.'; redo();
+    });
+    cada('banco', function (i) { P.bancoSel = +i; P.aceito = false; P.msg = ''; redo('banco-aceito'); });
+    var c = document.getElementById('banco-aceito');
+    if (c) c.onchange = function () { P.aceito = c.checked; redo('banco-aceito'); };
+    on('banco-no', function () { var i = P.bancoSel; P.bancoSel = -1; redo('banco-' + i); });
+    on('banco-ok', function () { var i = P.bancoSel; P.bancos[i].em = dia(0); P.bancoSel = -1; P.msg = P.bancos[i].nome + ' conectado (simulação).'; redo('banco-' + i); });
+    cada('desconectar', function (i) { P.bancos[+i].em = ''; P.msg = P.bancos[+i].nome + ' desconectado.'; redo('banco-' + i); });
+  }
+  function wireArquivo(go) {
+    function redo(id) { render(id); wire(); }
+    app.querySelectorAll('[data-tipo]').forEach(function (b) { b.onclick = function () { A.tipo = b.dataset.tipo; A.msg = ''; redo(b.id); }; });
+    app.querySelectorAll('[data-baixar]').forEach(function (b) { b.onclick = function () { baixar(A.docs[+b.dataset.baixar]); }; });
+    var q = document.getElementById('busca');
+    if (q) q.oninput = function () { var pos = q.selectionStart; A.busca = q.value; A.msg = ''; render('busca', pos); wire(); };
+    on('a-limpar', function () { A.busca = ''; A.tipo = ''; redo('busca'); });
+    on('a-add', function () { A.add = true; A.msg = ''; A.novoTipo = A.tipo; redo('a-files'); });
+    on('a-cancel', function () { A.add = false; A.files = []; A.novoTipo = ''; A.validade = ''; A.erro = ''; redo('a-add'); });
+    on('a-save', function () { guardar(); redo(A.erro ? 'a-save' : 'a-add'); });
+    var f = document.getElementById('a-files'), t = document.getElementById('a-tipo'), v = document.getElementById('a-val');
+    if (f) f.onchange = function () { A.files = Array.prototype.slice.call(f.files); A.erro = ''; redo('a-files'); };
+    if (t) t.onchange = function () { A.novoTipo = t.value; A.erro = ''; redo('a-tipo'); };
+    if (v) v.onchange = function () { A.validade = v.value; };
+    on('nav-out', go(sair));
+  }
+  function sair() { S.stage = 'login'; S.nf = 'cnpj'; S.senha = ''; S.cnpj = ''; S.result = ''; zeraArquivo(); zeraAreas(); }
+
   function render(focusId, caret) {
-    var v = { login: viewLogin, cnpj: viewCnpj, form: viewForm, review: viewReview, done: viewDone }[S.stage]();
-    app.innerHTML = v;
+    var v = { login: viewLogin, cnpj: viewCnpj, form: viewForm, review: viewReview, done: viewDone, arquivo: viewArquivo, onboarding: viewOnboarding, pendencias: viewPendencias, procuracoes: viewProcuracoes, openfinance: viewOpenFinance }[S.stage]();
+    app.innerHTML = (S.stage === 'login' ? '' : viewNav()) + v;
     if (focusId) {
       var el = document.getElementById(focusId);
       if (el) { el.focus(); try { el.setSelectionRange(caret, caret); } catch (e) {} }
@@ -200,7 +460,8 @@ input[type=text],input[type=password]{height:52px;border:2px solid #4a5a50;borde
     if (c) c.onchange = function () { S.conferi = c.checked; render('conferi'); wire(); };
     function go(fn) { return function () { fn(); render(); wire(); window.scrollTo(0, 0); }; }
     on('go-login', go(function () { S.stage = 'cnpj'; }));
-    on('go-back', go(function () { S.stage = 'login'; S.senha = ''; S.cnpj = ''; S.result = ''; }));
+    on('go-back', go(sair));
+    wireArquivo(go); wireAreas(go);
     on('go-check', go(function () { S.result = S.cnpj === DEMO.cnpj ? 'ok' : 'no'; }));
     on('go-form', go(function () { S.stage = 'form'; }));
     on('t-add', function () { S.addT = !S.addT; render('t-add'); wire(); });
