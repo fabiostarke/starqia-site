@@ -4,477 +4,558 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex,nofollow"/>
-<title>Área do cliente | STARQIA (ambiente de teste)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet"/>
+<title>Portal do cliente | STARQIA (ambiente de teste)</title>
+<meta name="theme-color" content="#0d0b05"/>
+<script>try{if(localStorage.getItem('starqia-tema')==='claro')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"/>
 <style>
-:root{--g:#00AA4F;--g2:#007A38;--g3:#4CD87A;--dark:#251B02;--ink:#1a1a1a;--light:#f7f6f2;--grey:#444;--rule:#d9d9d2;--r:10px;--r2:16px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Roboto',sans-serif;color:var(--ink);background:var(--light);min-height:100vh}
-button,input{font-family:'Roboto',sans-serif}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed}
-input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.test{background:#fdecd9;color:#4a2300;font-size:13px;line-height:20px;padding:10px 24px;text-align:center}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 32px;background:var(--dark)}
-.brand{font-family:'Roboto Slab',serif;font-weight:800;font-size:20px;letter-spacing:.12em;color:#fff;text-decoration:none}
-.top a.back{color:#fff;font-size:14px}
-.wrap{width:100%;max-width:1040px;margin:0 auto;padding:40px 32px 64px;display:flex;flex-direction:column;gap:28px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--g2);text-transform:uppercase}
-h1{font-family:'Roboto Slab',serif;font-weight:700;font-size:30px;line-height:38px;color:var(--dark)}
-.sub{font-size:16px;line-height:26px;color:var(--grey)}
-.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-.card{flex:1 1 380px;min-width:0;background:#fff;border:1px solid var(--rule);border-radius:var(--r2);padding:28px;display:flex;flex-direction:column;gap:22px}
-.card.narrow{flex:0 1 460px}
-.field{display:flex;flex-direction:column;gap:8px}
-label,.lbl{font-size:14px;font-weight:700}
-input[type=text],input[type=password]{height:52px;border:2px solid #4a5a50;border-radius:var(--r);padding:0 16px;font-size:16px;color:var(--ink);background:#fff;width:100%}
-.money{display:flex;align-items:center;gap:10px;border:2px solid #4a5a50;border-radius:var(--r);padding:0 16px;background:#fff}
-.money span{font-size:22px;font-weight:700;color:var(--grey)}
-.money input{border:0;height:60px;font-size:28px;font-weight:700;padding:0;flex:1;min-width:0}
-.money input:focus{outline:none}
-.money:focus-within{outline:3px solid var(--g);outline-offset:2px}
-.hint{font-size:13px;line-height:20px;color:var(--grey)}
-.btn{height:56px;border:0;border-radius:var(--r);font-size:16px;font-weight:700;background:var(--g2);color:#fff;padding:0 24px;display:flex;align-items:center;justify-content:center;text-decoration:none}
-.btn:disabled{background:#d5ddd8;color:#444}
-.btn.ghost{background:#fff;color:var(--dark);border:1px solid #4a5a50;height:46px;font-size:14px}
-.opt{width:100%;text-align:left;padding:14px 16px;border-radius:var(--r);border:2px solid var(--g);background:#f1faf4;color:var(--ink);font-size:15px;line-height:22px}
-.opt b{display:block}
-.opt small{font-size:13px;line-height:20px;color:var(--grey)}
-.dash{height:44px;border:1px dashed #4a5a50;border-radius:var(--r);background:#fff;color:var(--dark);font-size:14px;font-weight:700}
-.note{padding:14px 16px;background:var(--light);border-radius:var(--r);font-size:13px;line-height:20px}
-.ok{background:#dff3e6;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
-.no{background:#fdecd9;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;color:#4a2300}
-.row{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid #e3e3dc}
-.row span:first-child{font-size:12px;font-weight:500;color:var(--grey)}
-.row span:last-child{font-size:15px;line-height:22px}
-.tag{font-size:11px;font-weight:700;letter-spacing:.08em;background:#dff3e6;padding:4px 8px;border-radius:6px}
-.big{font-family:'Roboto Slab',serif;font-size:38px;line-height:50px;font-weight:700;color:var(--dark)}
-.chk{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:24px;cursor:pointer}
-.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--g2);flex:none}
-.ph{display:flex;align-items:center;gap:12px;font-size:15px;line-height:24px;color:var(--grey)}
-.ph i{width:14px;height:14px;border-radius:50%;border:2px solid #4a5a50;flex:none;background:#fff}
-.ph.on{color:var(--dark);font-weight:700}
-.ph.on i{background:var(--g);border-color:var(--g)}
-.files{display:flex;flex-wrap:wrap;gap:12px}
-.files span{padding:10px 16px;background:#dff3e6;border-radius:var(--r);font-size:14px;font-weight:700}
-.sr{position:absolute;left:-9999px}
-.nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule);padding-bottom:16px}
-.nav button{height:44px;padding:0 12px;border:1px solid transparent;border-radius:var(--r);background:none;color:var(--dark);font-size:14px;font-weight:700}
-.nav button:hover{background:#fff;border-color:var(--rule)}
-.nav button[aria-current]{background:var(--dark);color:#fff}
-.nav .out{margin-left:auto;font-weight:500}
-.arq{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
-.tipos{display:flex;flex-direction:column;gap:4px}
-.tipos .eyebrow{margin:12px 0 4px}
-.tipos button{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border:0;border-radius:var(--r);background:none;text-align:left;font-size:15px;color:var(--ink)}
-.tipos button:hover{background:#ecebe4}
-.tipos button[aria-pressed=true]{background:#dff3e6;font-weight:700}
-.tipos i{font-style:normal;font-size:13px;color:var(--grey)}
-.busca{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
-.busca .field{flex:1 1 220px}
-.busca .btn{height:52px}
-select,input[type=date]{height:52px;border:2px solid #4a5a50;border-radius:var(--r);padding:0 14px;font:16px 'Roboto',sans-serif;color:var(--ink);background:#fff;width:100%}
-select:focus{outline:3px solid var(--g);outline-offset:2px}
-input[type=file]{width:100%;font-size:15px;padding:14px;border:1px dashed #4a5a50;border-radius:var(--r);background:#fff}
-.doc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #e3e3dc}
-.doc>div:first-child{flex:1 1 260px;min-width:0}
-.doc b{display:block;font-size:15px;line-height:22px;overflow-wrap:anywhere}
-.doc small{font-size:13px;line-height:20px;color:var(--grey)}
-.doc .acts{display:flex;align-items:center;gap:12px}
-.doc .btn{padding:0 16px}
-.tag.off{background:#ecebe4;color:#444}
-.prog{height:12px;border-radius:6px;background:#ecebe4;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--g)}
-.passo{display:flex;gap:14px;align-items:flex-start}
-.passo .n{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #4a5a50;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.passo.feito .n{background:var(--g2);border-color:var(--g2);color:#fff}
-.tag.warn{background:#fdecd9;color:#4a2300}
-.tag.bad{background:#fbdcd8;color:#6b1208}
-@media(max-width:760px){.nav{display:grid;grid-template-columns:1fr 1fr}.nav button{height:auto;min-height:44px;padding:6px 10px;text-align:left;background:#fff;border-color:var(--rule)}.nav .out{margin-left:0}.wrap{padding:28px 16px 48px}.top{padding:16px}.card{padding:20px}.arq{grid-template-columns:minmax(0,1fr)}.tipos{flex-direction:row;flex-wrap:wrap}.tipos .eyebrow{display:none}.tipos button{border:1px solid var(--rule);background:#fff}}
+/* Paleta e fontes: STARQIA Monitor 360 / GCOS. Escuro é o padrão; claro só por escolha. */
+:root{color-scheme:dark;--bg:#0d0b05;--sup:#14110a;--sup2:#1b170d;--nav:#090805;--linha:#2b2618;--linha2:#221d12;--trac:#5a5240;--tx:#f4f6f5;--tx2:#aaa695;--verde:#19d46b;--verde-tx:#19d46b;--verde-f:#10291a;--ok:#19d46b;--ok-f:#10291a;--warn:#f2b632;--warn-f:#2e2410;--crit:#ff7a72;--crit-f:#331513;--info:#8fb4ff;--info-f:#17202e;--barra:#2f6b48;--tinta:#0a0a07;--sombra:0 24px 48px -28px #000;--mono:"Space Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f5f3;--sup:#fff;--sup2:#f7f9f8;--nav:#14110a;--linha:#dce6e0;--linha2:#edf2ef;--trac:#8fa297;--tx:#10241a;--tx2:#4f6157;--verde:#00aa4f;--verde-tx:#00703a;--verde-f:#e2f3e9;--ok:#007035;--ok-f:#e2f3e9;--warn:#8a4a06;--warn-f:#fdebd3;--crit:#b42318;--crit-f:#fde8e6;--info:#1e4a86;--info-f:#e4ecf6;--barra:#9fd3b6;--sombra:0 18px 40px -28px rgba(16,36,26,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--tx);font:14px/1.5 Montserrat,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}ul{list-style:none}a{color:var(--verde-tx)}svg{display:block;flex:none}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2}h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.3}h3{font-size:16px;font-weight:800}h4{font-size:15px;font-weight:700}
+.mono,.fonte{font-family:var(--mono);font-size:11px;color:var(--tx2)}
+.teste{background:var(--warn-f);color:var(--warn);font-size:12px;line-height:18px;padding:7px 20px;text-align:center}
+/* estrutura */
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:calc(100vh - 32px)}
+.sidebar{background:var(--nav);color:#f4f6f5;border-right:1px solid var(--linha);padding:22px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px}.brand-mark{width:40px;height:40px;border-radius:8px;background:#00aa4f;color:#0a0a07;display:grid;place-items:center;flex:none}.brand-text strong{display:block;font-family:var(--mono);font-size:16px;letter-spacing:3px}.brand-text span{font-size:12px;color:#b0a77f}
+.client-switch{border:1px solid #2b2618;border-radius:12px;padding:12px 14px;background:#14110a}.client-switch small,.client-switch span{display:block;font-size:11.5px;color:#aaa695}.client-switch strong{display:block;font-size:13px;line-height:1.35;margin:3px 0}
+.menu{display:flex;flex-direction:column;gap:3px}.menu button{min-height:44px;border:0;background:none;color:#cfcdc2;border-radius:10px;padding:0 12px;display:flex;align-items:center;gap:11px;font-size:13px;font-weight:600;text-align:left;white-space:nowrap}.menu button:hover{background:#1b170d;color:#fff}.menu .active{background:#1b170d;color:#fff;box-shadow:inset 3px 0 0 #19d46b}.menu .active svg{color:#19d46b}
+.menu i{font-style:normal;margin-left:auto;font:700 11px var(--mono);background:#2e2410;color:#f2b632;border-radius:99px;padding:2px 8px}
+.pe{margin-top:auto;display:flex;gap:8px}.pe button,.abre{min-height:44px;flex:1;border:1px solid #3a3422;background:none;color:#f4f6f5;border-radius:10px;font-size:13px;font-weight:600}.pe button:hover,.abre:hover{background:#1b170d}.abre{display:none;flex:none;margin-left:auto;padding:0 16px}
+.main{padding:28px 32px 40px;width:100%;max-width:1320px;margin:0 auto;min-width:0}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}.page-title p{color:var(--tx2);margin-top:4px}.compet{display:flex;align-items:center;gap:10px}
+/* peças */
+.panel,.summary-card,.kpi-card,.hero-card,.dark-panel{background:var(--sup);border:1px solid var(--linha);border-radius:16px;min-width:0}.summary-card,.hero-card,.dark-panel{padding:24px}.summary-card p,.hero-card p,.dark-panel p,.panel-header p{color:var(--tx2);font-size:13px;margin-top:4px}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid var(--linha2)}.panel-body{padding:18px 22px 22px}
+.hero-grid,.content-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}.hero-grid{align-items:stretch}.hero-actions,.ck-a,.item-actions,.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.hero-actions{margin-top:16px}.badge{font-size:12px;font-weight:700;color:var(--verde-tx);margin-bottom:8px}
+.btn{min-height:40px;border:1px solid transparent;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s}.btn:disabled{opacity:.45;cursor:not-allowed}.btn-primary{background:var(--verde);color:var(--tinta)}.btn-primary:hover:not(:disabled){filter:brightness(1.1)}.btn-secondary,.btn-light,.btn-ghost{background:transparent;border-color:var(--linha);color:var(--tx)}.btn-soft{background:var(--verde-f);color:var(--verde-tx)}.btn-secondary:hover,.btn-light:hover,.btn-ghost:hover,.btn-soft:hover{border-color:var(--verde)}.btn-link{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--verde-tx);text-decoration:underline;font-size:inherit}
+.input,.select,textarea{min-height:44px;border:1px solid var(--trac);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--tx);max-width:100%}textarea{width:100%;min-height:110px;resize:vertical;line-height:1.55}label,.rot{font-size:13px;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;color:var(--info);background:var(--info-f)}.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.tag-ok{color:var(--ok);background:var(--ok-f)}.tag-wait{color:var(--warn);background:var(--warn-f)}.tag-critical{color:var(--crit);background:var(--crit-f)}.tag-na{color:var(--tx2);background:var(--linha2)}.tag-na:before{display:none}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.kpi-card{padding:16px 18px}.kpi-title{font-size:12.5px;font-weight:600;color:var(--tx2)}.kpi-value{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}.kpi-note{font-size:12px;color:var(--tx2);margin-top:2px}
+.item{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha2)}.list>.item:first-child{padding-top:0}.list>.item:last-child{border-bottom:0;padding-bottom:0}.item-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sup2);color:var(--tx2);font:700 11px var(--mono)}.item-icon.red{color:var(--crit);background:var(--crit-f)}.item-icon.orange{color:var(--warn);background:var(--warn-f)}.item-icon.green{color:var(--ok);background:var(--ok-f)}.item-icon.blue,.item-icon.purple{color:var(--info);background:var(--info-f)}.item-text{overflow-wrap:anywhere}.item-text strong{display:block;font-weight:600}.item-text>span{display:block;font-size:12px;color:var(--tx2);margin-top:2px}.item-actions{justify-content:flex-end}
+.empty{border:1px dashed var(--trac);border-radius:12px;padding:22px;text-align:center;color:var(--tx2)}
+.progress-wrap{height:6px;border-radius:9px;background:var(--linha);overflow:hidden}.progress-bar{height:100%;border-radius:9px;background:var(--verde)}.progress-bar.orange{background:var(--warn)}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.mini-metric{border:1px solid var(--linha);border-radius:12px;padding:12px}.mini-metric span{font-size:12px;color:var(--tx2)}.mini-metric strong{display:block;font-size:22px;font-weight:800}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;text-align:left;font-size:13px;border-bottom:1px solid var(--linha2)}th{font-size:12px;font-weight:600;color:var(--tx2);background:var(--sup2);white-space:nowrap}tr:last-child td{border-bottom:0}td strong{font-weight:600}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.num{font-weight:600}
+.aviso{background:var(--ok-f);color:var(--ok);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600}.aviso.ruim{background:var(--crit-f);color:var(--crit)}.dica{font-size:12.5px;color:var(--tx2)}.texto{line-height:1.65}.rodape{margin-top:24px;font-size:12px;color:var(--tx2)}
+.dropzone{width:100%;margin-top:18px;border:1.5px dashed var(--trac);background:var(--sup2);border-radius:14px;padding:24px;min-height:140px}.dropzone:hover{border-color:var(--verde)}.dropzone strong,.dropzone span{display:block}.dropzone span{font-size:13px;color:var(--tx2)}.dropzone .drop-icon{width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:var(--verde);color:var(--tinta);font-size:24px;line-height:40px;font-weight:700}
+/* página inicial 360 */
+.g360{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.r360{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:center;padding:24px;background:radial-gradient(420px 300px at 18% 45%,color-mix(in srgb,var(--verde) 10%,transparent),transparent),var(--sup)}
+.anel{position:relative;width:190px}.anel svg{width:100%;transform:rotate(-90deg)}.anel circle{fill:none;stroke-width:13;cursor:pointer;transition:stroke-width .15s}.anel circle:hover{stroke-width:18}.anel .ok{stroke:var(--ok)}.anel .info{stroke:var(--info)}.anel .warn{stroke:var(--warn)}.anel .crit{stroke:var(--crit)}.anel div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.anel strong{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.04em}.anel span{font-size:12.5px;color:var(--tx2);margin-top:6px}
+.entra circle{animation:gira .7s ease-out backwards}@keyframes gira{from{stroke-dasharray:0 360;opacity:0}}
+.areas button{width:100%;min-height:40px;border:0;border-bottom:1px solid var(--linha2);background:none;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:5px 6px}.areas li:last-child button{border:0}.areas button:hover{background:var(--sup2)}.areas b{font-size:13px;font-weight:600}.areas span{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2);text-align:right}.areas span:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.legenda{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--tx2);border-top:1px solid var(--linha2);padding-top:14px}.legenda span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
+.fontes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.fontes>button{border:0;border-right:1px solid var(--linha2);background:none;text-align:left;padding:16px 16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}.fontes>button:last-child{border:0}.fontes>button:hover{background:var(--sup2)}.fontes small{font-size:12px;color:var(--tx2);font-weight:600}.fontes strong{font-size:14px;font-weight:700;line-height:1.35;flex:1}.panel-header .fonte{white-space:nowrap}
+.colunas{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:1px solid var(--trac)}.col{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:4px}.col i{display:block;width:100%;max-width:34px;border-radius:4px 4px 0 0;background:var(--barra)}.col.on i,.col:hover i{background:var(--verde)}.col:after{content:attr(data-tip);position:absolute;bottom:calc(var(--h) + 8px);left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;border-radius:8px;padding:5px 9px;white-space:nowrap;opacity:0;pointer-events:none;z-index:2}.col:last-child:after,.col:nth-last-child(2):after{left:auto;right:0;transform:none}.col:first-child:after{left:0;transform:none}.col:hover:after,.col:focus-visible:after{opacity:1}
+.eixo{display:flex;gap:8px;margin-top:8px}.eixo span{flex:1;text-align:center;font-size:11px;color:var(--tx2)}.eixo .on{color:var(--tx);font-weight:700}details{margin-top:14px;font-size:12.5px}summary{cursor:pointer;color:var(--tx2);min-height:28px}
+.numeros>div{padding:14px 0;border-bottom:1px solid var(--linha2)}.numeros>div:first-child{padding-top:0}.numeros>div:last-child{border:0;padding-bottom:0}.numeros .progress-wrap{margin-top:9px}
+.tempo{border-left:2px solid var(--linha);margin-left:6px}.tempo li{position:relative;padding:0 0 18px 20px}.tempo li:last-child{padding-bottom:0}.tempo li:before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--sup);border:2px solid var(--info)}.tempo .ok:before{background:var(--ok);border-color:var(--ok)}.tempo strong{display:block;font-weight:600}.tempo span{font-size:12px;color:var(--tx2)}
+.grupo{width:100%;border:0;background:none;text-align:left;padding:11px 0;border-bottom:1px solid var(--linha2)}.grupo:last-child{border:0;padding-bottom:0}.grupo:first-child{padding-top:0}.grupo span{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:13px;margin-bottom:8px}.grupo:hover b{color:var(--verde-tx)}.grupo b{font-weight:600}
+/* entrada */
+.login{min-height:calc(100vh - 32px);display:grid;grid-template-columns:1.15fr 1fr}.capa{background:radial-gradient(620px 520px at 50% 58%,color-mix(in srgb,#19d46b 13%,transparent),transparent),#090805;color:#f4f6f5;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}.capa h1{font-size:clamp(30px,3.6vw,50px);max-width:13ch;line-height:1.08;letter-spacing:-.035em}.capa p{color:#b9b5a5;max-width:46ch;font-size:15px;margin-top:16px}.capa .brand{padding:0}.capa>svg{width:min(280px,60%);align-self:center;color:#19d46b}.capa ul{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#cfcdc2}
+.login form{align-self:center;justify-self:center;width:100%;max-width:400px;padding:32px 24px;display:flex;flex-direction:column;gap:9px}.login form h2{font-size:24px}.login form .btn{min-height:48px;margin-top:10px}.login form label{margin-top:8px}
+/* arquivo permanente */
+.geral{min-width:170px;text-align:right}.geral strong{display:block;font-size:18px;margin-bottom:6px}.blocos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bloco{padding:20px 22px;border-top:1px solid var(--linha2)}.bloco:nth-child(-n+2){border-top:0}.bloco:nth-child(odd){border-right:1px solid var(--linha2)}.bloco header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}.bloco header p{font-size:12.5px;color:var(--tx2)}
+.bloco li{border-bottom:1px solid var(--linha2)}.bloco li:last-child{border:0}.ck{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 0}.ck-t{flex:1;min-width:0;overflow-wrap:anywhere}.ck-t strong{display:block;font-weight:600}.ck-t span{font-size:12px;color:var(--tx2)}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--verde);cursor:pointer}.marca{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--trac);display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--tinta)}.marca.ok{background:var(--verde);border-color:var(--verde)}.ck-extra{margin:0 0 14px 34px;padding:14px;background:var(--sup2);border-radius:12px;display:flex;flex-direction:column;gap:10px;font-size:13px}.aceite{display:flex;align-items:center;gap:10px}
+.perm{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px}.tipos{display:flex;flex-direction:column;gap:3px}.tipos button,.chips button{min-height:42px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 12px;text-align:left;display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.tipos i{font-style:normal;color:var(--tx2)}.tipos .on,.chips .on{background:var(--verde-f);color:var(--verde-tx);font-weight:700}.tipos button:hover,.chips button,.chips button:hover{border-color:var(--linha)}
+.busca{display:flex;align-items:center;gap:10px;margin-bottom:18px}.busca .input{flex:1;min-width:0}.add{background:var(--sup2);border:1px solid var(--linha);border-radius:14px;padding:18px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px}.add-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}.add-grid .input,.add-grid .select,.form .input{width:100%;margin-top:6px}
+.conversa{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.fala{background:var(--sup2);border-radius:14px;padding:12px 14px;margin-right:28px;overflow-wrap:anywhere}.fala.eu{background:var(--verde-f);margin:0 0 0 28px}.fala b{display:block;font-size:12px;margin-bottom:3px}
+.form{display:flex;flex-direction:column;gap:18px}.fixo{margin-top:6px;border:1px solid var(--linha);background:var(--sup2);border-radius:10px;padding:12px;font-size:13px}.fixo strong{display:block}dl>div{padding:10px 0;border-bottom:1px solid var(--linha2)}dt{font-size:12px;color:var(--tx2)}.fases li{display:flex;align-items:center;gap:12px;padding:9px 0}
+.chart-bars{display:flex;align-items:flex-end;gap:18px;height:210px;border-bottom:1px solid var(--trac)}.bar-group{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}.bar{width:100%;max-width:44px;border-radius:4px 4px 0 0;background:var(--verde)}.bar-label{font-size:12px;color:var(--tx2)}.bar-value{font-size:12px;font-weight:700}
+/* onvio-arquivos digitais: última parte da página inicial */
+.onvio-topo{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:36px 0 16px}.onvio-topo p{color:var(--tx2)}#onvio{scroll-margin-top:8px}.menu .atalho{margin-top:8px;border-top:1px solid #2b2618;border-radius:0 0 10px 10px}.aviso{position:sticky;top:12px;z-index:5}
+.onvio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.onvio>div{display:flex;flex-direction:column;gap:16px;min-width:0}a.btn{text-decoration:none}.so-icone{width:44px;min-height:44px;padding:0}
+.cal-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.cal-topo .btn{width:44px;min-height:44px;font-size:20px;padding:0}.cal,.cal-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.cal-sem{grid-column:1/-1;font-size:11.5px;color:var(--tx2);text-align:center;padding-bottom:4px}
+.cal button{position:relative;min-height:42px;border:1px solid transparent;background:none;border-radius:10px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.cal button:hover{background:var(--sup2)}.cal .fora{color:var(--tx2);font-weight:400}.cal .hoje{border-color:var(--verde)}.cal .on{background:var(--verde-f);color:var(--verde-tx)}.cal i{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--c)}.cal-dia{border-top:1px solid var(--linha2);margin-top:14px;padding-top:16px}.cal-dia h4{margin-bottom:10px}
+.onvio .chips{margin-bottom:16px}.onvio .chips b{font:700 11px var(--mono)}.rolagem{max-height:470px;overflow:auto}.coms>div{border-bottom:1px solid var(--linha2)}.coms>div:last-child{border:0}.coms button{width:100%;border:0;background:none;text-align:left;padding:11px 0;min-height:44px}.coms button:hover strong{color:var(--verde-tx)}.coms strong{display:block;font-weight:600}.coms span{font-size:12px;color:var(--tx2)}.coms p{padding-bottom:14px;color:var(--tx2);font-size:13px;line-height:1.6}
+@media(max-width:1240px){.onvio{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.onvio{grid-template-columns:minmax(0,1fr)}.onvio .item{grid-template-columns:36px minmax(0,1fr) auto}.onvio .item-actions{grid-column:auto}}
+@media(max-width:1240px){.fontes{grid-template-columns:repeat(3,1fr)}.fontes>button:nth-child(3){border-right:0}.fontes>button:nth-child(n+4){border-top:1px solid var(--linha2)}.g360{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1020px){.app{display:block}.sidebar{position:static;height:auto;padding:12px 16px;gap:14px;border:0}.abre{display:block}.sidebar>:not(.brand){display:none}.sidebar.aberta>.client-switch{display:block}.sidebar.aberta>.menu,.sidebar.aberta>.pe{display:flex}.main{padding:22px}.hero-grid,.content-grid{grid-template-columns:minmax(0,1fr)}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.login{grid-template-columns:minmax(0,1fr)}.capa{padding:26px 22px;gap:22px}.capa>svg,.capa ul{display:none}.login form{padding:26px 22px 40px}}
+@media(max-width:700px){.main{padding:18px 14px 32px}.r360{grid-template-columns:minmax(0,1fr);padding:20px 16px;justify-items:center}.areas,.legenda{width:100%}.panel-header{flex-wrap:wrap;padding:16px}.panel-body{padding:16px}.summary-card,.hero-card,.dark-panel{padding:18px 16px}.item{grid-template-columns:36px minmax(0,1fr)}.item-actions{grid-column:2;justify-content:flex-start}.fontes{grid-template-columns:repeat(2,minmax(0,1fr))}.fontes>button{padding:14px;border-right:1px solid var(--linha2)!important;border-top:1px solid var(--linha2)}.fontes>button:nth-child(even){border-right:0!important}.kpi-card{padding:13px 14px}.kpi-value{font-size:17px}.colunas,.eixo{gap:4px}.eixo span{font-size:10px}.mini-metric{padding:10px}.blocos,.perm,.add-grid{grid-template-columns:minmax(0,1fr)}.bloco{padding:18px 16px;border-right:0!important}.bloco:nth-child(2){border-top:1px solid var(--linha2)}.tipos{flex-direction:row;flex-wrap:wrap}.tipos button{border-color:var(--linha)}.ck{flex-wrap:wrap}.ck-t{flex:1 1 60%}.geral{text-align:left;width:100%}.compet{width:100%}.compet .select{flex:1}.busca{flex-wrap:wrap}.busca label{width:100%}.table-wrap table{min-width:540px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="test" role="note"><b>Ambiente de teste.</b> Esta é uma simulação: nenhuma nota é emitida e nenhum dado é enviado. Os nomes e CNPJs são fictícios.</div>
-<header class="top"><a class="brand" href="/">STARQIA</a><a class="back" href="/">Voltar ao site</a></header>
-<main class="wrap" id="app" aria-live="polite"></main>
-
+<div class="teste" role="note"><b>Ambiente de teste.</b> Esta é uma simulação: nenhuma nota é emitida e nenhum dado é enviado. Empresa, valores e documentos são fictícios.</div>
+<div id="root"></div>
 <script>
 (function () {
-  // Dados fictícios de demonstração (o repositório é público: nada de cliente real aqui).
-  var DEMO = {
-    cnpj: '12345678000195',
-    empresa: 'EMPRESA DEMONSTRAÇÃO LTDA',
-    tomador: { nome: 'TOMADOR DEMONSTRAÇÃO S.A.', cnpj: '11.222.333/0001-81' },
-    servico: { nome: 'Propaganda e publicidade (17.06.01)', origem: 'Modelo criado a partir de uma nota anterior' },
-    descricao: 'Ref comissões',
-    tax: [
-      ['Código de tributação nacional', '17.06.01.000'],
-      ['NBS', '114061900'],
-      ['ISSQN', 'Tributável, sem retenção'],
-      ['IBS/CBS', 'Não informado (exemplo MEI)'],
-      ['Município de incidência', 'Município do cadastro']
-    ]
-  };
-  // Arquivo permanente: documentos que valem para a vida da empresa, sem competência.
-  var TIPOS = [['contrato', 'Contrato social'], ['socios', 'Sócios'], ['certificado', 'Certificados digitais'], ['procuracao', 'Procurações'], ['certidao', 'Certidões'], ['outros', 'Outros']];
-  var AVISO_DIAS = 30, MAX_MB = 20;
-  function dia(delta) { var d = new Date(); d.setDate(d.getDate() + delta); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function docsDemo() {
-    return [
+'use strict';
+/* Portal do cliente STARQIA — visão do cliente do projeto Flow (módulos 1 a 7).
+   Protótipo: dados fictícios (o repositório é público), nada é enviado nem gravado. */
+
+// ---------- utilitários
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const money = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const pct = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+const num = v => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+const p2 = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+const dia = delta => { const d = new Date(); d.setDate(d.getDate() + delta); return iso(d); };
+const br = s => s.split('-').reverse().join('/');
+const comp = n => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - n); return iso(d).slice(0, 7); };
+const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const compNome = c => MESES[+c.slice(5) - 1] + '/' + c.slice(0, 4);
+const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+const MAX_MB = 20, AVISO_DIAS = 30;
+
+// ---------- dados fictícios
+const EMPRESA = { nome: 'EMPRESA DEMONSTRAÇÃO LTDA', cnpj: '12.345.678/0001-95', regime: 'Simples Nacional', usuario: 'Usuário de teste' };
+const C1 = comp(1), C2 = comp(2);
+const TIPOS = [['contrato', 'Contrato social'], ['socios', 'Sócios'], ['certificado', 'Certificados digitais'], ['procuracao', 'Procurações'], ['certidao', 'Certidões'], ['outros', 'Outros']];
+const TAX = [['Código de tributação nacional', '17.06.01.000'], ['NBS', '114061900'], ['ISSQN', 'Tributável, sem retenção'], ['IBS/CBS', 'Não informado (exemplo)'], ['Município de incidência', 'Município do cadastro']];
+const TOMADOR = { nome: 'TOMADOR DEMONSTRAÇÃO S.A.', cnpj: '11.222.333/0001-81' }, SERVICO = 'Propaganda e publicidade (17.06.01)';
+
+// Faturamento por mês, do mais recente (C1) para trás
+const FAT = [122400, 109200, 98400, 104700, 91300, 96800, 88900, 101500, 94200, 87600, 79300, 99100, 84800, 90200];
+const soma = l => l.reduce((a, b) => a + b, 0);
+const rbt12 = n => soma(FAT.slice(n + 1, n + 13));                         // 12 meses anteriores ao da apuração
+const aliquota = n => (rbt12(n) * 0.16 - 35640) / rbt12(n);                // Simples, Anexo III, 4ª faixa (exemplo)
+const das = n => Math.round(FAT[n] * aliquota(n) * 100) / 100;
+const SUBLIMITE = 3600000;
+
+function inicio() {
+  return {
+    in: false, email: '', senha: '', rota: 'geral', comp: C1, menu: false, tudo: false, anima: true, msg: '', erro: '', alvo: '',
+    // Arquivo permanente: checklist + documentos sem competência
+    proc: [
+      { id: 'ecac', nome: 'Receita Federal (e-CAC)', st: 'ativa', ate: dia(165) },
+      { id: 'nfse', nome: 'NFS-e Nacional', st: 'ativa', ate: dia(165) },
+      { id: 'esocial', nome: 'eSocial', st: '', ate: '' },
+      { id: 'fgts', nome: 'FGTS Digital', st: '', ate: '' },
+      { id: 'sefaz', nome: 'Secretaria da Fazenda do estado', st: '', ate: '' },
+      { id: 'pref', nome: 'Prefeitura', st: '', ate: '' }
+    ],
+    onb: { dados: false, contatos: false },
+    bancos: [{ nome: 'Banco Exemplo A', em: '' }, { nome: 'Banco Exemplo B', em: '' }, { nome: 'Cooperativa Exemplo C', em: '' }],
+    bancoSel: -1, aceito: false,
+    arqTipo: '', busca: '', add: false, novoTipo: '', validade: '', files: [],
+    perm: [
       { tipo: 'contrato', nome: 'Contrato social consolidado (exemplo).pdf', em: dia(-400), validade: '', por: 'STARQIA' },
-      { tipo: 'procuracao', nome: 'Procuração eletrônica (exemplo).pdf', em: dia(-200), validade: dia(165), por: 'STARQIA' },
+      { tipo: 'procuracao', nome: 'Comprovante de procuração e-CAC (exemplo).pdf', em: dia(-200), validade: dia(165), por: 'STARQIA' },
       { tipo: 'certificado', nome: 'Comprovante do certificado A1 (exemplo).pdf', em: dia(-345), validade: dia(20), por: 'Cliente' },
       { tipo: 'certidao', nome: 'Certidão negativa federal (exemplo).pdf', em: dia(-190), validade: dia(-10), por: 'STARQIA' }
-    ];
-  }
-  var P = {};
-  function zeraAreas() {
-    P = {
-      dadosOk: false, alvo: -1, erro: '', msg: '', envios: [],
-      pend: [
-        { nome: 'Extrato bancário do mês', obs: 'Conta corrente, em PDF ou OFX', prazo: dia(-2), st: 'pendente' },
-        { nome: 'Notas de despesas do mês', obs: 'Aluguel, energia, internet e outras', prazo: dia(5), st: 'pendente' },
-        { nome: 'Relatório de vendas no cartão', obs: 'Baixe no site da maquininha', prazo: dia(5), st: 'analise' },
-        { nome: 'Comprovante de pagamento do imposto', obs: 'Guia do mês anterior', prazo: dia(-8), st: 'conferido' }
-      ],
-      proc: [
-        { nome: 'Receita Federal (e-CAC)', uso: 'Declarações, situação fiscal e parcelamentos', st: 'ativa', ate: dia(165) },
-        { nome: 'eSocial', uso: 'Folha de pagamento e eventos dos funcionários', st: 'falta', ate: '' },
-        { nome: 'FGTS Digital', uso: 'Guias do FGTS', st: 'falta', ate: '' },
-        { nome: 'Secretaria da Fazenda do estado', uso: 'ICMS e situação estadual', st: 'falta', ate: '' },
-        { nome: 'Prefeitura', uso: 'ISS e cadastro municipal', st: 'falta', ate: '' }
-      ],
-      procSel: -1, procAte: '',
-      bancos: [{ nome: 'Banco Exemplo A', em: '' }, { nome: 'Banco Exemplo B', em: '' }, { nome: 'Cooperativa Exemplo C', em: '' }],
-      bancoSel: -1, aceito: false
-    };
-  }
-  zeraAreas();
-  var A = {};
-  function zeraArquivo() { A = { docs: docsDemo(), tipo: '', busca: '', add: false, files: [], novoTipo: '', validade: '', erro: '', msg: '' }; }
-  zeraArquivo();
-  var S = { nf: 'cnpj', stage: 'login', email: '', senha: '', cnpj: '', result: '', valor: '504,60', desc: DEMO.descricao, conferi: false, codigo: '', phase: 0, addT: false, addS: false };
-  var app = document.getElementById('app');
+    ],
+    // Documentos do mês
+    pend: [
+      { id: 'p1', comp: C1, nome: 'Extrato bancário do mês', obs: 'Conta corrente, em PDF ou OFX', prazo: dia(-2), st: 'Pendente' },
+      { id: 'p2', comp: C1, nome: 'Notas de despesas do mês', obs: 'Aluguel, energia, internet e outras', prazo: dia(5), st: 'Pendente' },
+      { id: 'p3', comp: C1, nome: 'Relatório de vendas no cartão', obs: 'Baixe no site da maquininha', prazo: dia(5), st: 'Em análise' }
+    ],
+    docs: [
+      { nome: 'Relatorio_cartao (exemplo).pdf', comp: C1, em: dia(-3), aberto: '', st: 'Em análise' },
+      { nome: 'Folha_assinada (exemplo).pdf', comp: C1, em: dia(-9), aberto: dia(-8), st: 'Conferido' },
+      { nome: 'Extrato (exemplo).ofx', comp: C2, em: dia(-38), aberto: dia(-37), st: 'Conferido' }
+    ],
+    tickets: [
+      { n: 102, assunto: 'Contratação de funcionário', st: 'Aguardando cliente', nota: 0, conversa: [['Você', dia(-3), 'Preciso contratar um funcionário para atendimento. Quais documentos devo enviar?'], ['STARQIA', dia(-2), 'Envie RG, CPF, comprovante de endereço e o cargo com o salário combinado.']] },
+      { n: 98, assunto: 'Segunda via de guia', st: 'Concluído', nota: 5, conversa: [['Você', dia(-20), 'Podem reenviar a guia do mês passado?'], ['STARQIA', dia(-20), 'Está disponível em Guias e Impostos.']] }
+    ],
+    ticketSel: 102, texto: '', resposta: '',
+    guias: [
+      { id: 'g1', tipo: 'DAS', comp: C1, valor: das(0), venc: dia(0), proof: '' },
+      { id: 'g2', tipo: 'FGTS Digital', comp: C1, valor: 3730, venc: dia(-4), proof: '' },
+      { id: 'g3', tipo: 'INSS', comp: C1, valor: 2180, venc: dia(6), proof: '' },
+      { id: 'g4', tipo: 'Honorários STARQIA', comp: C1, valor: 2600, venc: dia(-14), proof: 'comprovante-honorarios.pdf' },
+      { id: 'g5', tipo: 'DAS', comp: C2, valor: das(1), venc: dia(-34), proof: 'comprovante-das.pdf' },
+      { id: 'g6', tipo: 'FGTS Digital', comp: C2, valor: 3730, venc: dia(-34), proof: 'comprovante-fgts.pdf' }
+    ],
+    obr: [
+      { nome: 'PGDAS-D', comp: C1, st: 'Entregue', em: dia(-6) }, { nome: 'eSocial', comp: C1, st: 'Entregue', em: dia(-10) },
+      { nome: 'DCTFWeb', comp: C1, st: 'Entregue', em: dia(-9) }, { nome: 'EFD-Reinf', comp: C1, st: 'Em conferência', em: '' },
+      { nome: 'Declaração municipal de serviços', comp: C1, st: 'Em preparação', em: '' },
+      { nome: 'PGDAS-D', comp: C2, st: 'Entregue', em: dia(-36) }, { nome: 'eSocial', comp: C2, st: 'Entregue', em: dia(-40) },
+      { nome: 'DCTFWeb', comp: C2, st: 'Entregue', em: dia(-39) }, { nome: 'EFD-Reinf', comp: C2, st: 'Entregue com observação', em: dia(-39) }
+    ],
+    notas: [
+      { n: '1024', tipo: 'Emitida', com: 'Tomador Exemplo A', em: C1 + '-03', comp: C1, valor: 48900, st: 'Capturada' },
+      { n: '1025', tipo: 'Emitida', com: 'Tomador Exemplo B', em: C1 + '-07', comp: C1, valor: 73500, st: 'Fora do prazo' },
+      { n: '8891', tipo: 'Recebida', com: 'Fornecedor Exemplo', em: C1 + '-09', comp: C1, valor: 12600, st: 'Capturada' },
+      { n: '1022', tipo: 'Emitida', com: 'Tomador Exemplo C', em: C1 + '-01', comp: C1, valor: 0, st: 'Cancelada' },
+      { n: '1019', tipo: 'Emitida', com: 'Tomador Exemplo A', em: C2 + '-11', comp: C2, valor: 109200, st: 'Capturada' }
+    ],
+    // ONVIO-ARQUIVOS DIGITAIS: guias e documentos publicados (as guias são as mesmas de Guias e Impostos)
+    mes: dia(0).slice(0, 7), dia: dia(0), pubLidos: false, comLidos: false, comAberto: 0,
+    pub: [
+      { guia: 'g3', pasta: 'Pessoal / Guia', em: dia(-1), lido: false },
+      { guia: 'g1', pasta: 'Fiscal / Guia', em: dia(-3), lido: false },
+      { nome: `Recibo de pagamento ${C1.slice(5)}-${C1.slice(0, 4)}`, pasta: 'Pessoal / Recibo de pagamento', em: dia(-5), lido: false },
+      { nome: `Extrato mensal da folha ${C1.slice(5)}-${C1.slice(0, 4)}`, pasta: 'Pessoal / Extrato mensal', em: dia(-5), lido: false },
+      { guia: 'g2', pasta: 'Pessoal / Guia', em: dia(-8), lido: true },
+      { guia: 'g4', pasta: 'Financeiro / Honorários', em: dia(-20), lido: true },
+      { nome: `Relatório de líquidos ${C2.slice(5)}-${C2.slice(0, 4)}`, pasta: 'Pessoal / Relatório de líquidos', em: dia(-32), lido: true }
+    ],
+    comunicados: [
+      { id: 1, titulo: 'Vencimento das guias do mês', em: dia(-4), lido: false, texto: 'As guias deste mês já estão no calendário. Baixe e pague até o vencimento para evitar multa.' },
+      { id: 2, titulo: 'Horário de atendimento no fim do ano', em: dia(-7), lido: false, texto: 'Nos dias de recesso, os pedidos feitos pelo Fale Conosco serão respondidos no primeiro dia útil.' },
+      { id: 3, titulo: 'Envio da folha de pagamento', em: dia(-25), lido: true, texto: 'Envie as variáveis da folha até o dia 25 de cada mês.' }
+    ],
+    notaTipo: '', nf: '', nfDesc: 'Ref. comissões', nfValor: '504,60', nfConferi: false, nfCodigo: '', nfFase: 0,
+    mov: [
+      { em: C1 + '-04', nome: 'Recebimento Tomador Exemplo A', valor: 48900, cat: 'Receita de cliente', doc: 'NFS-e 1024' },
+      { em: C1 + '-08', nome: 'Pagamento Fornecedor Exemplo', valor: -12600, cat: 'Fornecedor', doc: 'NF-e 8891' },
+      { em: C1 + '-10', nome: 'Folha de pagamento', valor: -42200, cat: 'Folha de pagamento', doc: 'Folha assinada' },
+      { em: C1 + '-12', nome: 'Aluguel', valor: -4800, cat: 'Aluguel', doc: '' }
+    ]
+  };
+}
+const DRE = { [C1]: { receita: 122400, imp: das(0), custo: 54800, desp: 9400 }, [C2]: { receita: 109200, imp: das(1), custo: 51900, desp: 9100 } };
+let S = inicio();
 
-  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function num(v) { var n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? 0 : n; }
-  function money(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function mask(d) {
-    if (d.length > 12) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8,12)+'-'+d.slice(12);
-    if (d.length > 8) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8);
-    if (d.length > 5) return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5);
-    if (d.length > 2) return d.slice(0,2)+'.'+d.slice(2);
-    return d;
-  }
-  function cnpjOk(d) {
-    if (d.length !== 14 || /^(\d)\1+$/.test(d)) return false;
-    function calc(len) { var s = 0, p = len - 7; for (var i = len; i >= 1; i--) { s += parseInt(d.charAt(len - i), 10) * p--; if (p < 2) p = 9; } var r = s % 11; return r < 2 ? 0 : 11 - r; }
-    return calc(12) === parseInt(d.charAt(12), 10) && calc(13) === parseInt(d.charAt(13), 10);
-  }
-  function rows(list) { return list.map(function (r) { return '<div class="row"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>'; }).join(''); }
+// ---------- regras
+const pendAbertas = () => S.pend.filter(d => d.st === 'Pendente');
+const guiasDo = c => S.guias.filter(g => g.comp === c);
+const semBaixa = c => guiasDo(c).filter(g => !g.proof);
+const emitidas = c => S.notas.filter(n => n.comp === c && n.tipo === 'Emitida' && n.st !== 'Cancelada').reduce((a, n) => a + n.valor, 0);
+const impostos = c => guiasDo(c).filter(g => !/Honor/.test(g.tipo)).reduce((a, g) => a + g.valor, 0);
+const ticketsAtivos = () => S.tickets.filter(t => !/Conclu|Cancel/.test(t.st));
+const conectado = () => S.bancos.some(b => b.em);
+const temDoc = tipo => S.perm.some(d => d.tipo === tipo && (!d.validade || d.validade >= dia(0)));
+function sitGuia(g) { return g.proof ? 'Comprovante enviado' : g.venc < dia(0) ? 'Vencida sem baixa' : g.venc === dia(0) ? 'Vence hoje' : 'A vencer'; }
+function sitDoc(d) { return !d.validade ? '' : d.validade < dia(0) ? 'Vencido' : d.validade <= dia(AVISO_DIAS) ? 'Vence em breve' : 'Em dia'; }
+function checklist() {
+  const g = [
+    { id: 'proc', nome: 'Procurações eletrônicas', sub: 'Marque onde a empresa já autorizou a STARQIA.', itens: S.proc.map(p => !!p.st) },
+    { id: 'onb', nome: 'Onboarding', sub: 'O que precisamos para começar.', itens: [S.onb.dados, S.onb.contatos, temDoc('contrato'), temDoc('socios'), temDoc('certificado')] },
+    { id: 'of', nome: 'Conexão Open Finance', sub: 'Uma conta conectada já basta. Só leitura de extratos.', itens: [conectado()] },
+    { id: 'pend', nome: 'Envio de documentos / pendências', sub: 'Os mesmos pedidos da tela Documentos.', itens: S.pend.map(p => p.st !== 'Pendente') }
+  ];
+  g.forEach(x => { x.ok = x.itens.filter(Boolean).length; x.total = x.itens.length; });
+  return g;
+}
+function totalCheck() { const g = checklist(); const ok = g.reduce((a, x) => a + x.ok, 0), total = g.reduce((a, x) => a + x.total, 0); return { ok, total, falta: total - ok, pct: Math.round(ok / total * 100) }; }
 
-  function head(eyebrow, title, sub) {
-    return '<div><div class="eyebrow">' + eyebrow + '</div><h1>' + title + '</h1>' + (sub ? '<p class="sub" style="margin-top:8px">' + sub + '</p>' : '') + '</div>';
-  }
+// ---------- peças de tela
+function tag(t) {
+  const s = norm(t);
+  const c = /vencid|atrasad|fora|cancelad/.test(s) ? 'critical' : /pendente|vence|a vencer|aguardando|falta|sem documento/.test(s) ? 'wait' : /analise|conferencia|preparacao/.test(s) ? 'ai' : /entregue|conferido|capturada|enviado|em dia|ativa|conectad|completo|conclu/.test(s) ? 'ok' : 'info';
+  return `<span class="tag tag-${c}">${esc(t)}</span>`;
+}
+const btn = (cls, act, txt, arg = '', extra = '') => `<button type="button" class="btn btn-${cls}" data-act="${act}" data-arg="${esc(arg)}" ${extra}>${txt}</button>`;
+const TRACOS = {
+  agenda: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6', baixar: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+  inicio: 'M12 3a9 9 0 1 0 9 9M12 3v9h9M16 3.9A9 9 0 0 1 20.1 8', doc: 'M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6', arquivo: 'M3 5h18v4H3zM5 9v11h14V9M10 13h4',
+  chat: 'M4 5h16v11H9l-5 4z', guia: 'M4 6h16v12H4zM4 10h16M7 15h4', check: 'M5 12.5l4.5 4.5L19 7.5', lista: 'M9 6h11M9 12h11M9 18h11M4 6l.8.8L6.5 5M4 12l.8.8 1.7-1.8M4 18l.8.8 1.7-1.8',
+  nota: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', banco: 'M4 20h16M6 16V11M10 16V11M14 16V11M18 16V11M3 8l9-5 9 5z', relogio: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'
+};
+const icone = n => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TRACOS[n]}"/></svg>`;
+const SIMBOLO = c => `<svg ${c} viewBox="238 243 615 618" aria-hidden="true"><path d="M853 277.5H338.5A66 66 0 0 0 272.5 343.5V691H612A68.5 68.5 0 0 0 612 554H478A68.5 68.5 0 0 1 478 416.5H819V761A66 66 0 0 1 753 827H238" fill="none" stroke="currentColor" stroke-width="68"/></svg>`;
+const MARCA = `<div class="brand-mark">${SIMBOLO('width="24" height="24"')}</div><div class="brand-text"><strong>STARQIA</strong><span>Portal do cliente 360</span></div>`;
+const ICONE_ITEM = { 'R$': 'guia', '!': 'doc', PEN: 'doc', DOC: 'doc', '✦': 'chat', '▥': 'arquivo', '✓': 'check', '…': 'relogio' };
+const kpi = (t, v, n) => `<div class="kpi-card"><div class="kpi-title">${t}</div><div class="kpi-value">${v}</div><div class="kpi-note">${n}</div></div>`;
+const mini = (t, v) => `<div class="mini-metric"><span>${t}</span><strong>${v}</strong></div>`;
+const painel = (t, sub, corpo, acao = '') => `<div class="panel"><div class="panel-header"><div><h3>${t}</h3><p>${sub}</p></div>${acao}</div>${corpo}</div>`;
+const lista = (itens, vazio) => `<div class="panel-body list">${itens.length ? itens.join('') : `<div class="empty"><strong>${vazio}</strong></div>`}</div>`;
+const item = (ic, cor, nome, sub, acoes) => `<div class="item"><div class="item-icon ${cor}" aria-hidden="true">${ICONE_ITEM[ic] ? icone(ICONE_ITEM[ic]) : ic}</div><div class="item-text"><strong>${esc(nome)}</strong><span>${esc(sub)}</span></div><div class="item-actions">${acoes}</div></div>`;
+const barra = (p, cor = '') => `<div class="progress-wrap" aria-hidden="true"><div class="progress-bar ${cor}" style="width:${p}%"></div></div>`;
+const heroi = (selo, titulo, texto, acoes) => `<div class="hero-card"><div class="hero-content"><div class="badge">${selo}</div><h2>${titulo}</h2><p>${texto}</p>${acoes ? `<div class="hero-actions">${acoes}</div>` : ''}</div></div>`;
 
-  function viewLogin() {
-    var ok = S.email.trim() && S.senha;
-    return '<div class="cols"><div class="card narrow"><div><h1>Entrar</h1><p class="sub">Área do cliente STARQIA.</p></div>' +
-      '<div class="field"><label for="email">E-mail</label><input id="email" type="text" inputmode="email" placeholder="voce@suaempresa.com.br" value="' + esc(S.email) + '"></div>' +
-      '<div class="field"><label for="senha">Senha</label><input id="senha" type="password" placeholder="Sua senha" value="' + esc(S.senha) + '"></div>' +
-      '<button class="btn" id="go-login"' + (ok ? '' : ' disabled') + '>Entrar</button>' +
-      '<p class="hint">Teste: qualquer e-mail e senha servem. O acesso real será só para clientes cadastrados pelo escritório.</p></div></div>';
-  }
+const ROTAS = [['geral', 'inicio', 'Visão 360', ''], ['documentos', 'doc', 'Documentos', 'Envie arquivos e resolva pendências do mês.'], ['permanente', 'arquivo', 'Arquivo Permanente', 'Checklist da empresa e documentos que valem para a vida toda.'], ['contato', 'chat', 'Fale Conosco', 'Dúvidas e pedidos, com histórico.'], ['guias', 'guia', 'Guias e Impostos', 'Vencimentos, guias e comprovantes.'], ['obrigacoes', 'lista', 'Obrigações Fiscais', 'O que a STARQIA entregou pela sua empresa.'], ['notas', 'nota', 'Notas Fiscais', 'Notas emitidas e recebidas.'], ['contabil', 'banco', 'Contábil Open Finance', 'Extrato, DRE e resumo do mês.']];
 
-  function viewCnpj() {
-    var full = S.cnpj.length === 14, valid = full && cnpjOk(S.cnpj);
-    var res = '';
-    if (S.result === 'ok') {
-      res = '<div class="ok"><b>Procuração ativa: ' + esc(DEMO.empresa) + '</b><span>A STARQIA pode emitir NFS-e por esta empresa.</span><button class="btn" id="go-form">Continuar para a nota do mês</button></div>';
-    } else if (S.result === 'no') {
-      res = '<div class="no"><b>Não encontramos procuração para este CNPJ</b><span>Sem ela a nota não pode ser emitida. Peça ao escritório as instruções para outorgar a procuração eletrônica à STARQIA e volte aqui depois.</span></div>';
-    }
-    return '<div class="cols"><div class="card narrow"><div><h1>Qual empresa vai emitir?</h1><p class="sub">Informe o CNPJ. A STARQIA confere se tem procuração para emitir por ele.</p></div>' +
-      '<div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" value="' + mask(S.cnpj) + '" style="font-size:18px;letter-spacing:.04em">' +
-      '<span class="hint">' + (full && !valid ? 'CNPJ inválido. Confira os números.' : 'Só números; a máscara é automática. Para testar com procuração, use ' + mask(DEMO.cnpj) + '.') + '</span></div>' +
-      '<button class="btn" id="go-check"' + (valid ? '' : ' disabled') + '>Verificar procuração</button>' + res +
-      '<button class="btn ghost" id="go-back">Voltar ao login</button></div></div>';
-  }
+// ---------- telas
+const claro = () => document.documentElement.dataset.theme === 'light';
+function telaLogin() {
+  return `<main class="login"><section class="capa"><div class="brand">${MARCA}</div>${SIMBOLO('')}<div><h1>Sua empresa em 360 graus.</h1><p>Impostos, documentos, notas e a situação na Receita, em uma tela só.</p></div></section>
+    <form id="f-login"><h2>Entrar</h2><label for="email">E-mail</label><input class="input" id="email" type="text" inputmode="email" autocomplete="username" value="${esc(S.email)}">
+    <label for="senha">Senha</label><input class="input" id="senha" type="password" autocomplete="off">
+    ${S.erro ? `<p class="aviso ruim" role="alert">${esc(S.erro)}</p>` : ''}<button class="btn btn-primary" type="submit">Entrar</button>
+    <p class="dica">Teste: qualquer e-mail e senha servem. O acesso real será só para clientes cadastrados pelo escritório.</p><p class="dica"><a href="/">Voltar ao site</a></p></form></main>`;
+}
 
-  function viewForm() {
-    var n = num(S.valor), ok = n > 0 && S.desc.trim().length > 0;
-    return head('Passo 1 de 2 · Preencher', 'Nota fiscal do mês', esc(DEMO.empresa) + '. Informe para quem, o serviço, a descrição e o valor. Os impostos a STARQIA preenche.') +
-      '<div class="cols"><div class="card">' +
-      '<div class="field"><div class="lbl">1. Para quem é a nota (tomador)</div><button class="opt" type="button"><b>' + esc(DEMO.tomador.nome) + '</b><small>CNPJ ' + esc(DEMO.tomador.cnpj) + '</small></button>' +
-      '<button class="dash" id="t-add" type="button">' + (S.addT ? 'Fechar' : '+ Outro tomador') + '</button>' +
-      (S.addT ? '<div class="note">Digite o CNPJ do novo tomador. A STARQIA busca os dados e guarda para as próximas notas.</div>' : '') + '</div>' +
-      '<div class="field"><div class="lbl">2. Tipo de serviço</div><button class="opt" type="button"><b>' + esc(DEMO.servico.nome) + '</b><small>' + esc(DEMO.servico.origem) + '</small></button>' +
-      '<button class="dash" id="s-add" type="button">' + (S.addS ? 'Fechar' : '+ Outro tipo de serviço') + '</button>' +
-      (S.addS ? '<div class="note">Envie o XML de uma nota já emitida com esse serviço. A STARQIA lê os códigos, cria o tipo de serviço e o escritório confere antes do primeiro uso.</div>' : '') + '</div>' +
-      '<div class="field"><label for="desc">3. Descrição na nota</label><input id="desc" type="text" placeholder="Descreva o serviço" value="' + esc(S.desc) + '"></div>' +
-      '<div class="field"><label for="valor">4. Valor</label><div class="money"><span>R$</span><input id="valor" type="text" inputmode="decimal" placeholder="0,00" value="' + esc(S.valor) + '"></div></div>' +
-      '<button class="btn" id="go-review"' + (ok ? '' : ' disabled') + '>Revisar a nota</button></div>' +
-      '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="eyebrow">Tributação automática</span><span class="tag">TRAVADO</span></div>' +
-      '<p class="sub" style="font-size:14px;line-height:22px">O cliente não mexe aqui. Os códigos vêm do tipo de serviço escolhido, copiados de uma nota que já foi emitida.</p><div>' + rows(DEMO.tax) + '</div></div></div>';
-  }
+// ----- visão 360: cada área diz com quem está a bola
+const SIT = { ok: 'Em dia', info: 'Com a STARQIA', warn: 'Falta você', crit: 'Atrasado' };
+function validade(tipo) { return S.perm.filter(d => d.tipo === tipo && d.validade).map(d => d.validade).sort().pop() || ''; }
+function fontes() {
+  const cnd = validade('certidao'), a1 = validade('certificado');
+  return [
+    { nome: 'Situação na Receita', txt: 'Sem pendências', st: 'ok', fonte: 'Receita · SERPRO', det: 'Nenhum débito ou declaração em falta no relatório oficial.' },
+    { nome: 'Mensagens da Receita', txt: '1 nova, em análise', st: 'info', fonte: 'Caixa Postal', det: 'A STARQIA está lendo a mensagem e avisa se precisar de você.' },
+    { nome: 'Certidão federal', txt: !cnd ? 'Ainda não emitida' : (cnd < dia(0) ? 'Venceu em ' : 'Válida até ') + br(cnd), st: cnd >= dia(0) ? 'ok' : 'info', fonte: 'Receita · SERPRO', det: cnd >= dia(0) ? 'Certidão guardada no Arquivo Permanente.' : 'A STARQIA está emitindo a nova certidão.' },
+    { nome: 'Dívida ativa (PGFN)', txt: 'Acordo em dia', st: 'ok', fonte: 'PGFN · Regularize', det: 'Parcelas do acordo pagas até este mês.', parc: [22, 120] },
+    { nome: 'Parcelamento do Simples', txt: '13 de 60 pagas', st: 'ok', fonte: 'SERPRO · PARCSN', det: 'Parcelas em dia.', parc: [13, 60] },
+    { nome: 'Certificado digital', txt: !a1 ? 'Não enviado' : (a1 < dia(0) ? 'Venceu em ' : 'Vence em ') + br(a1), st: !a1 || (a1 >= dia(0) && a1 <= dia(AVISO_DIAS)) ? 'warn' : a1 < dia(0) ? 'crit' : 'ok', fonte: 'Arquivo Permanente', det: 'Sem certificado válido, as entregas param.', perm: 'certificado' }
+  ];
+}
+function areas() {
+  const p = pendAbertas().filter(d => d.comp === S.comp), atr = p.filter(d => d.prazo < dia(0)).length, g = semBaixa(S.comp), venc = g.filter(x => x.venc < dia(0)).length;
+  const o = S.obr.filter(x => x.comp === S.comp && !/Entregue/.test(x.st)).length, f = S.notas.filter(n => n.comp === S.comp && n.st === 'Fora do prazo').length, ck = totalCheck().falta, [rec, cx, cnd, pgfn, psn] = fontes();
+  const r = [cx, cnd].filter(x => x.st !== 'ok').length;
+  return [
+    ['Documentos', atr ? 'crit' : p.length ? 'warn' : 'ok', p.length ? `${p.length} a enviar` : 'Tudo enviado', 'rota', 'documentos'],
+    ['Arquivo Permanente', ck ? 'warn' : 'ok', ck ? `${plural(ck, 'item falta', 'itens faltam')}` : 'Completo', 'rota', 'permanente'],
+    ['Guias e Impostos', venc ? 'crit' : g.length ? 'warn' : 'ok', g.length ? `${g.length} sem comprovante` : 'Tudo pago', 'rota', 'guias'],
+    ['Obrigações Fiscais', o ? 'info' : 'ok', o ? `${o} em andamento` : 'Tudo entregue', 'rota', 'obrigacoes'],
+    ['Notas Fiscais', f ? 'warn' : 'ok', f ? `${f} fora do prazo` : 'Todas capturadas', 'rota', 'notas'],
+    ['Contábil Open Finance', conectado() ? 'ok' : 'warn', conectado() ? 'Banco conectado' : 'Conecte o banco', 'rota', 'contabil'],
+    ['Receita Federal', rec.st !== 'ok' ? rec.st : r ? 'info' : 'ok', r ? `${r} em análise` : 'Sem pendências', 'fontes', ''],
+    ['PGFN e parcelamentos', pgfn.st === 'ok' && psn.st === 'ok' ? 'ok' : 'warn', 'Parcelas em dia', 'fontes', '']
+  ];
+}
+const cor = st => `style="--c:var(--${st})"`;
 
-  function viewReview() {
-    var n = num(S.valor), ok = S.conferi && S.codigo.length === 6;
-    var r = [['Quem emite', DEMO.empresa + ' · CNPJ ' + mask(DEMO.cnpj)], ['Para quem', DEMO.tomador.nome + ' · CNPJ ' + DEMO.tomador.cnpj], ['Tipo de serviço', DEMO.servico.nome], ['Descrição na nota', S.desc]];
-    return head('Passo 2 de 2 · Conferir e autorizar', 'Confira a nota antes de emitir', 'Nada foi emitido ainda. Se algo estiver errado, volte e corrija.') +
-      '<div class="cols"><div class="card"><div class="eyebrow">Nota a emitir</div><div class="big">R$ ' + money(n) + '</div><div>' + rows(r) + '</div>' +
-      '<div class="eyebrow" style="margin-top:4px">Tributação (automática)</div><div>' + rows(DEMO.tax) + '</div></div>' +
-      '<div class="card"><div style="font-family:\'Roboto Slab\',serif;font-size:19px;font-weight:700">Confira antes de emitir</div>' +
-      '<label class="chk"><input type="checkbox" id="conferi"' + (S.conferi ? ' checked' : '') + '><span>Conferi tomador, serviço, descrição e valor. Estão corretos.</span></label>' +
-      '<div class="field"><label for="codigo">Código do app autenticador</label><input id="codigo" type="text" inputmode="numeric" maxlength="6" placeholder="6 dígitos" value="' + esc(S.codigo) + '" style="font-size:20px;letter-spacing:.3em"><span class="hint">Teste: qualquer número de 6 dígitos serve.</span></div>' +
-      '<button class="btn" id="go-auth"' + (ok ? '' : ' disabled') + '>Autorizar emissão</button>' +
-      '<button class="btn ghost" id="go-edit">Voltar e corrigir</button><p class="hint">Em produção, a nota só será emitida depois deste botão.</p></div></div>';
-  }
+function telaGeral() {
+  const idx = S.comp === C1 ? 0 : 1, A = areas(), okN = A.filter(a => a[1] === 'ok').length, passo = 360 / A.length, anima = S.anima; S.anima = false;
+  const p = pendAbertas().filter(d => d.comp === S.comp);
+  const alertas = [
+    ...semBaixa(S.comp).map(x => [x.venc, item('R$', x.venc < dia(0) ? 'red' : 'orange', `${x.tipo} · ${money(x.valor)}`, `Vencimento ${br(x.venc)} · ${sitGuia(x).toLowerCase()}`, btn('soft', 'rota', 'Abrir', 'guias', `aria-label="Abrir guia ${esc(x.tipo)}"`))]),
+    ...p.map(x => [x.prazo, item('!', x.prazo < dia(0) ? 'red' : 'orange', x.nome, `Prazo ${br(x.prazo)}${x.prazo < dia(0) ? ' · atrasado' : ''}`, btn('soft', 'enviar', 'Enviar', x.id, `aria-label="Enviar ${esc(x.nome)}"`))]),
+    ...S.tickets.filter(x => x.st === 'Aguardando cliente').map(x => [dia(1), item('✦', 'blue', x.assunto, 'A STARQIA espera a sua resposta', btn('soft', 'ticket', 'Responder', x.n))]),
+    ...fontes().filter(x => x.perm && x.st !== 'ok').map(x => [validade(x.perm) || dia(0), item('▥', 'orange', 'Renovar o certificado digital', x.txt, btn('soft', 'add360', 'Adicionar', x.perm))])
+  ].sort((a, b) => a[0] < b[0] ? -1 : 1).map(x => x[1]);
+  const mostra = S.tudo ? alertas : alertas.slice(0, 5), resto = alertas.length - 5;
+  const serie = FAT.slice(idx, idx + 12).map((v, i) => [comp(idx + i + 1), i ? v : emitidas(S.comp)]).reverse(), max = Math.max(...serie.map(x => x[1]));
+  const mes = +S.comp.slice(5), ano = soma(serie.slice(-mes).map(x => x[1])), sub = ano / SUBLIMITE * 100;
+  const ent = S.obr.filter(x => x.comp === S.comp).sort((a, b) => (b.em || '9') < (a.em || '9') ? -1 : 1), falta = S.pend.find(x => x.id === 'p1' && x.comp === S.comp && x.st === 'Pendente');
+  return `<section class="g360"><div class="panel r360"><div class="anel ${anima ? 'entra' : ''}"><svg viewBox="0 0 200 200" aria-hidden="true">${A.map((a, i) => `<circle class="${a[1]}" cx="100" cy="100" r="88" pathLength="360" stroke-dasharray="${passo - 5} 360" stroke-dashoffset="${-(i * passo + 2.5)}" data-act="${a[3]}" data-arg="${a[4]}"><title>${a[0]}: ${SIT[a[1]]}</title></circle>`).join('')}</svg><div><strong>${okN}/${A.length}</strong><span>áreas em dia</span></div></div>
+    <ul class="areas">${A.map(a => `<li><button type="button" data-act="${a[3]}" data-arg="${a[4]}" aria-label="${a[0]}: ${SIT[a[1]]}, ${a[2]}"><b>${a[0]}</b><span ${cor(a[1])}>${a[2]}</span></button></li>`).join('')}</ul>
+    <div class="legenda">${Object.keys(SIT).map(k => `<span ${cor(k)}>${SIT[k]}</span>`).join('')}</div></div>
+    ${painel('O que precisa de você', alertas.length ? 'Do mais urgente para o menos.' : 'Nada pendente. A STARQIA cuida do resto.', lista(mostra, 'Tudo em dia.') + (resto > 0 ? `<div class="panel-body" style="padding-top:0">${btn('ghost', 'tudo', S.tudo ? 'Ver menos' : `Ver mais ${resto}`)}</div>` : ''))}</section>
+    <section class="panel" style="margin-bottom:16px"><div class="panel-header"><div><h3>Nas fontes oficiais</h3><p>O que a Receita e a PGFN dizem sobre a sua empresa.</p></div><span class="fonte">consulta de ${br(dia(-1))}</span></div><div class="fontes">${fontes().map(x => `<button type="button" data-act="${x.perm ? 'tipoperm' : 'fontes'}" data-arg="${x.perm || ''}"><small>${x.nome}</small><strong>${x.txt}</strong>${tag(SIT[x.st])}<span class="fonte">${x.fonte}</span></button>`).join('')}</div></section>
+    <section class="content-grid">${painel('Faturamento', `Notas emitidas em 12 meses, até ${compNome(S.comp).toLowerCase()}.`, `<div class="panel-body"><div class="colunas">${serie.map(x => `<div class="col ${x[0] === S.comp ? 'on' : ''}" tabindex="0" role="img" aria-label="${compNome(x[0])}: ${money(x[1])}" data-tip="${money(x[1])}" style="--h:${(x[1] / max * 82).toFixed(1)}%"><i style="height:var(--h)"></i></div>`).join('')}</div><div class="eixo" aria-hidden="true">${serie.map(x => `<span class="${x[0] === S.comp ? 'on' : ''}">${compNome(x[0]).slice(0, 3)}</span>`).join('')}</div>
+      <details><summary>Ver em tabela</summary><div class="table-wrap"><table><tbody>${serie.map(x => `<tr><td>${compNome(x[0])}</td><td class="num">${money(x[1])}</td></tr>`).join('')}</tbody></table></div></details></div>`)}
+    ${painel('Números do mês', compNome(S.comp), `<div class="panel-body numeros"><div><div class="kpi-title">Faturamento</div><div class="kpi-value">${money(emitidas(S.comp))}</div></div><div><div class="kpi-title">Alíquota efetiva do Simples</div><div class="kpi-value">${(aliquota(idx) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</div><div class="kpi-note">Receita de 12 meses: ${money(rbt12(idx))}</div></div><div><div class="kpi-title">Sublimite do Simples usado no ano</div><div class="kpi-value">${pct(sub)}</div>${barra(sub, sub > 80 ? 'orange' : '')}<div class="kpi-note">${money(ano)} de ${money(SUBLIMITE)}</div></div></div>`)}</section>
+    <section class="content-grid">${painel('Entregas da STARQIA', compNome(S.comp), `<div class="panel-body"><ul class="tempo">${falta ? '<li><strong>Fechamento contábil</strong><span>Esperando o extrato bancário</span></li>' : ''}${ent.map(x => `<li class="${x.em ? 'ok' : ''}"><strong>${esc(x.nome)}</strong><span>${x.em ? 'Entregue em ' + br(x.em) : esc(x.st)}</span></li>`).join('')}</ul></div>`)}
+    ${painel('Arquivo Permanente', `Checklist da empresa: ${totalCheck().ok} de ${totalCheck().total}.`, `<div class="panel-body">${checklist().map(c => `<button type="button" class="grupo" data-act="irbloco" data-arg="${c.id}"><span><b>${c.nome}</b>${c.ok} de ${c.total}</span>${barra(c.ok / c.total * 100, c.ok < c.total ? 'orange' : '')}</button>`).join('')}</div>`)}</section>${secaoOnvio()}`;
+}
 
-  var LABELS = ['Nota montada com os dados informados', 'Assinada com o certificado', 'Enviada à Sefin Nacional', 'NFS-e autorizada', 'Cópia enviada por e-mail'];
-  function viewDone() {
-    var done = S.phase >= LABELS.length;
-    return head('Emissão simulada', done ? 'Simulação concluída.' : 'Simulando a emissão…', 'Nenhuma nota real foi emitida.') +
-      '<div class="card"><div style="display:flex;flex-direction:column;gap:10px">' + LABELS.map(function (l, i) { return '<div class="ph' + (S.phase > i ? ' on' : '') + '"><i></i><span>' + l + '</span></div>'; }).join('') + '</div>' +
-      (done ? '<div class="files"><span>XML da NFS-e</span><span>PDF da nota (DANFSE)</span></div><p class="hint">No sistema real, os dois arquivos ficam guardados aqui e seguem para o e-mail do cliente.</p>' : '') +
-      '<div><button class="btn ghost" id="go-reset" style="display:inline-flex">Refazer o teste</button></div></div>';
-  }
+function linhaPend(d) { return item('PEN', 'orange', d.nome, `${d.obs} · prazo ${br(d.prazo)}`, tag(d.st === 'Pendente' && d.prazo < dia(0) ? 'Atrasado' : d.st) + (d.st === 'Pendente' ? btn('soft', 'enviar', 'Enviar', d.id, `aria-label="Enviar ${esc(d.nome)}"`) : '')); }
+function telaDocumentos() {
+  const pend = S.pend.filter(d => d.comp === S.comp), docs = S.docs.filter(d => d.comp === S.comp);
+  return `<section class="hero-grid"><div class="dark-panel"><div class="hero-content"><h2>Solte aqui os documentos do mês.</h2><p>Vários de uma vez, em qualquer formato, até ${MAX_MB} MB cada. Não precisa classificar: a STARQIA organiza.</p>
+    <button type="button" class="dropzone" id="drop" data-act="enviar" data-arg="livre"><span class="drop-icon" aria-hidden="true">+</span><strong>Arraste ou clique para escolher</strong><span>Vai para ${compNome(S.comp)}</span></button></div></div>
+    <div class="summary-card"><h3>Meta de entrega</h3><p>Pedidos da STARQIA em ${compNome(S.comp)}.</p><div class="meta-grid">${mini('Pedidos', pend.length)}${mini('Enviados', pend.filter(d => d.st !== 'Pendente').length)}${mini('Faltam', pend.filter(d => d.st === 'Pendente').length)}</div><p style="margin-top:16px">Contrato social, certificado e outros documentos da empresa ficam no ${btn('link', 'rota', 'Arquivo Permanente', 'permanente')}.</p></div></section>
+    <section class="content-grid">${painel('Pendências', 'O que a STARQIA pediu.', lista(pend.map(linhaPend), 'Nenhum pedido neste mês.'))}
+    ${painel('Enviados', 'Quem abriu e quando fica registrado.', lista(docs.map(d => item('DOC', 'green', d.nome, `Enviado em ${br(d.em)} · ${d.aberto ? 'aberto pela STARQIA em ' + br(d.aberto) : 'ainda não aberto'}`, tag(d.st) + btn('ghost', 'baixar', 'Baixar', 'docs:' + S.docs.indexOf(d), `aria-label="Baixar ${esc(d.nome)}"`))), 'Nenhum documento enviado neste mês.'))}</section>`;
+}
 
-  function norm(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
-  function tipoNome(id) { return TIPOS.filter(function (t) { return t[0] === id; })[0][1]; }
-  function dataBr(iso) { return iso.split('-').reverse().join('/'); }
-  function situacao(d) {
-    if (!d.validade) return '';
-    if (d.validade < dia(0)) return '<span class="tag bad">VENCIDO</span>';
-    if (d.validade <= dia(AVISO_DIAS)) return '<span class="tag warn">VENCE EM BREVE</span>';
-    return '<span class="tag">EM DIA</span>';
+// ----- Arquivo permanente: UM checklist, quatro blocos
+const marca = ok => `<span class="marca ${ok ? 'ok' : ''}" role="img" aria-label="${ok ? 'Concluído' : 'Falta'}">${ok ? '✓' : ''}</span>`;
+const linha = (ini, nome, sub, fim, extra = '') => `<li><div class="ck">${ini}<div class="ck-t"><strong>${esc(nome)}</strong>${sub ? `<span>${esc(sub)}</span>` : ''}</div><div class="ck-a">${fim}</div></div>${extra}</li>`;
+const caixa = (act, arg, on, nome, travada) => `<input type="checkbox" data-chk="${act}" data-arg="${arg}" ${on ? 'checked' : ''} ${travada ? 'disabled' : ''} aria-label="${esc(nome)}">`;
+function blocoItens(id) {
+  if (id === 'proc') return S.proc.map((p, i) => linha(caixa('proc', i, !!p.st, 'Já autorizei: ' + p.nome, p.st === 'ativa'), p.nome, p.st === 'ativa' ? 'Validade ' + br(p.ate) : '', p.st === 'ativa' ? tag('Ativa') : p.st ? tag('Em conferência') : '',
+    p.st === 'conferir' ? `<div class="ck-extra"><label for="ate-${i}">Validade, se souber</label><input class="input" type="date" id="ate-${i}" data-ate="${i}" min="${dia(0)}" value="${p.ate}"></div>` : '')).join('');
+  if (id === 'onb') {
+    const doc = (tipo, nome) => { const ok = temDoc(tipo); return linha(marca(ok), nome, ok ? 'Guardado abaixo' : 'Falta guardar', ok ? '' : btn('soft', 'add', 'Adicionar', tipo, `aria-label="Adicionar ${esc(nome)}"`)); };
+    return linha(caixa('onb', 'dados', S.onb.dados, 'Conferi os dados da empresa'), 'Dados da empresa conferidos', `${EMPRESA.nome} · ${EMPRESA.cnpj} · ${EMPRESA.regime}`, '') + linha(caixa('onb', 'contatos', S.onb.contatos, 'Contatos informados'), 'Contatos financeiro e administrativo informados', 'Avise pelo Fale Conosco se mudarem', '') + doc('contrato', 'Contrato social') + doc('socios', 'Documentos dos sócios') + doc('certificado', 'Certificado digital válido');
   }
-  function docsFiltrados() {
-    var q = norm(A.busca.trim());
-    return A.docs.filter(function (d) { return (!A.tipo || d.tipo === A.tipo) && (!q || norm(d.nome + ' ' + tipoNome(d.tipo)).indexOf(q) >= 0); });
-  }
-  var AREAS = [['onboarding', 'Onboarding'], ['nf', 'Emitir NFS-e'], ['pendencias', 'Envio de documentos'], ['arquivo', 'Arquivo permanente'], ['procuracoes', 'Procurações eletrônicas'], ['openfinance', 'Open Finance']];
-  function areaAtual() { return AREAS.some(function (a) { return a[0] === S.stage; }) ? S.stage : 'nf'; }
-  function irPara(area) {
-    if (area === areaAtual()) return;
-    if (areaAtual() === 'nf') S.nf = S.stage;
-    S.stage = area === 'nf' ? S.nf : area;
-    P.msg = P.erro = A.msg = ''; P.procSel = P.bancoSel = -1; P.aceito = false;
-  }
-  function viewNav() {
-    var n = P.pend.filter(function (d) { return d.st === 'pendente'; }).length;
-    return '<nav class="nav" aria-label="Área do cliente">' + AREAS.map(function (a) {
-      return '<button type="button" data-area="' + a[0] + '"' + (a[0] === areaAtual() ? ' aria-current="page"' : '') + '>' + a[1] + (a[0] === 'pendencias' && n ? ' (' + n + ')' : '') + '</button>';
-    }).join('') + '<button type="button" class="out" id="nav-out">Sair</button></nav>';
-  }
-  function tag(cls, t) { return '<span class="tag ' + cls + '">' + t + '</span>'; }
-  function aviso() { return (P.msg ? '<div class="ok" role="status">' + esc(P.msg) + '</div>' : '') + (P.erro ? '<div class="no" role="alert">' + esc(P.erro) + '</div>' : ''); }
-  function linha(b, small, acts) { return '<div class="doc"><div><b>' + b + '</b><small>' + small + '</small></div><div class="acts">' + acts + '</div></div>'; }
+  if (id === 'of') return S.bancos.map((b, i) => linha(marca(!!b.em), b.nome, b.em ? 'Conectado em ' + br(b.em) : 'Não conectado', b.em ? btn('ghost', 'desconectar', 'Desconectar', i, `aria-label="Desconectar ${esc(b.nome)}"`) : S.bancoSel === i ? '' : btn('soft', 'banco', 'Conectar', i, `aria-label="Conectar ${esc(b.nome)}"`),
+    S.bancoSel === i ? `<div class="ck-extra"><p>A STARQIA vê saldos e extratos. Não pode pagar, transferir nem contratar nada. A senha é digitada só no site do banco (aqui a conexão é simulada).</p><label class="aceite">${caixa('aceito', '', S.aceito, 'Autorizo o compartilhamento dos extratos')} Autorizo compartilhar os extratos.</label><div class="ck-a">${btn('primary', 'conectar', 'Continuar no banco', i, S.aceito ? '' : 'disabled')}${btn('ghost', 'banco', 'Cancelar', -1)}</div></div>` : '')).join('');
+  return S.pend.map(p => linha(marca(p.st !== 'Pendente'), p.nome, `${compNome(p.comp)} · prazo ${br(p.prazo)}`, tag(p.st === 'Pendente' && p.prazo < dia(0) ? 'Atrasado' : p.st) + (p.st === 'Pendente' ? btn('soft', 'enviar', 'Enviar', p.id, `aria-label="Enviar ${esc(p.nome)}"`) : ''))).join('');
+}
+function formPerm() {
+  return `<div class="add"><h4>Adicionar documentos</h4><div class="add-grid"><div><label for="a-files">Arquivos</label><input class="input" id="a-files" type="file" multiple>${S.files.length ? `<p class="dica">Escolhido: ${esc(S.files.map(f => f.name).join(', '))}</p>` : ''}</div>
+    <div><label for="a-tipo">Tipo</label><select class="select" id="a-tipo"><option value="">Escolha</option>${TIPOS.map(t => `<option value="${t[0]}" ${S.novoTipo === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select></div>
+    <div><label for="a-val">Validade, se houver</label><input class="input" id="a-val" type="date" value="${S.validade}"></div></div>
+    ${S.novoTipo === 'certificado' ? '<p class="dica"><b>Nunca escreva a senha do certificado</b> no nome do arquivo.</p>' : ''}<div class="ck-a">${btn('primary', 'guardar', 'Guardar')}${btn('ghost', 'fechar', 'Cancelar')}</div></div>`;
+}
+function telaPermanente() {
+  const t = totalCheck(), q = norm(S.busca.trim()), docs = S.perm.filter(d => (!S.arqTipo || d.tipo === S.arqTipo) && (!q || norm(d.nome + ' ' + TIPOS.find(x => x[0] === d.tipo)[1]).includes(q)));
+  const filtro = (id, nome) => `<button type="button" class="${S.arqTipo === id ? 'on' : ''}" aria-pressed="${S.arqTipo === id}" data-act="filtro" data-arg="${id}">${nome} <i>${S.perm.filter(d => !id || d.tipo === id).length}</i></button>`;
+  return `<section class="panel"><div class="panel-header"><div><h3>Checklist da empresa</h3><p>${t.falta ? `${plural(t.falta, 'item falta', 'itens faltam')} para completar.` : 'Tudo completo.'}</p></div><div class="geral"><strong>${t.ok} de ${t.total}</strong>${barra(t.pct)}</div></div>
+    <div class="blocos">${checklist().map(g => `<section class="bloco" id="bloco-${g.id}"><header><div><h4>${g.nome}</h4><p>${g.sub}</p></div>${g.ok === g.total ? tag('Completo') : `<span class="tag tag-na">${g.ok} de ${g.total}</span>`}</header><ul>${blocoItens(g.id)}</ul></section>`).join('')}</div></section>
+    <section class="panel" id="docs-perm" style="margin-top:18px"><div class="panel-header"><div><h3>Documentos permanentes</h3><p>Sem competência: ficam aqui enquanto a empresa existir.</p></div>${S.add ? '' : btn('primary', 'add', 'Adicionar', S.arqTipo)}</div><div class="panel-body">
+    ${S.add ? formPerm() : ''}<div class="perm"><div class="tipos" role="group" aria-label="Tipo de documento">${filtro('', 'Todos')}${TIPOS.map(x => filtro(x[0], x[1])).join('')}</div>
+    <div><div class="busca"><label for="busca">Buscar por</label><input class="input" id="busca" type="text" value="${esc(S.busca)}">${S.busca || S.arqTipo ? btn('ghost', 'limpar', 'Limpar') : ''}</div>
+    <div class="list">${docs.length ? docs.map(d => item('DOC', 'green', d.nome, `${TIPOS.find(x => x[0] === d.tipo)[1]} · guardado em ${br(d.em)} por ${d.por}${d.validade ? ' · validade ' + br(d.validade) : ''}`, (d.validade ? tag(sitDoc(d)) : '') + btn('ghost', 'baixar', 'Baixar', 'perm:' + S.perm.indexOf(d), `aria-label="Baixar ${esc(d.nome)}"`))).join('') : '<div class="empty"><strong>Nenhum documento encontrado.</strong></div>'}</div></div></div></div></section>`;
+}
 
-  function passos() {
-    function tem(tipo) { return A.docs.some(function (d) { return d.tipo === tipo && (!d.validade || d.validade >= dia(0)); }); }
-    return [
-      ['Confirmar os dados da empresa', DEMO.empresa + ' · CNPJ ' + mask(DEMO.cnpj), P.dadosOk, ''],
-      ['Guardar o contrato social', 'No Arquivo permanente', tem('contrato'), 'arquivo'],
-      ['Ter um certificado digital válido', 'O comprovante fica no Arquivo permanente', tem('certificado'), 'arquivo'],
-      ['Indicar as procurações eletrônicas', 'Para a STARQIA acessar os órgãos em nome da empresa', P.proc.every(function (d) { return d.st !== 'falta'; }), 'procuracoes'],
-      ['Conectar uma conta bancária', 'Para os extratos chegarem sozinhos', P.bancos.some(function (d) { return d.em; }), 'openfinance'],
-      ['Enviar os documentos pedidos', 'Sem pendências em aberto', P.pend.every(function (d) { return d.st !== 'pendente'; }), 'pendencias']
-    ];
-  }
-  function viewOnboarding() {
-    var l = passos(), f = l.filter(function (x) { return x[2]; }).length;
-    return head(esc(DEMO.empresa), 'Onboarding', f === l.length ? 'Tudo pronto. A empresa está configurada.' : 'Conclua os passos abaixo para a STARQIA começar a cuidar da sua empresa.') +
-      '<div class="card" style="flex:none"><div class="field"><div class="lbl">' + f + ' de ' + l.length + ' passos concluídos</div><div class="prog" aria-hidden="true"><i style="width:' + Math.round(f / l.length * 100) + '%"></i></div></div><div>' +
-      l.map(function (x, i) {
-        return '<div class="doc"><div class="passo' + (x[2] ? ' feito' : '') + '"><span class="n" aria-hidden="true">' + (x[2] ? '✓' : i + 1) + '</span><div><b>' + x[0] + '</b><small>' + esc(x[1]) + '</small></div></div><div class="acts">' +
-          (x[2] ? tag('', 'CONCLUÍDO') : x[3] ? '<button class="btn ghost" type="button" data-area="' + x[3] + '" aria-label="Abrir: ' + x[0] + '">Abrir</button>' : '<button class="btn ghost" type="button" id="dados-ok">Confirmar</button>') + '</div></div>';
-      }).join('') + '</div></div>';
-  }
+// ----- ONVIO-ARQUIVOS DIGITAIS
+const nomePub = p => { if (!p.guia) return p.nome; const g = S.guias.find(x => x.id === p.guia); return `${g.tipo} · ${compNome(g.comp)}`; };
+const guiasDia = d => S.guias.filter(g => g.venc === d);
+function calendario() {
+  const [a, m] = S.mes.split('-').map(Number), ini = new Date(a, m - 1, 1); ini.setDate(1 - ini.getDay());
+  const dias = Array.from({ length: 42 }, (_, i) => { const d = new Date(ini); d.setDate(d.getDate() + i); return iso(d); });
+  return `<div class="cal-topo"><button type="button" class="btn btn-ghost" data-act="mes" data-arg="-1" aria-label="Mês anterior">‹</button><strong aria-live="polite">${MESES[m - 1]} de ${a}</strong><button type="button" class="btn btn-ghost" data-act="mes" data-arg="1" aria-label="Próximo mês">›</button></div>
+    <div class="cal"><div class="cal-sem" aria-hidden="true">${['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'].map(x => `<span>${x}</span>`).join('')}</div>${dias.map(d => {
+      const g = guiasDia(d), st = g.some(x => sitGuia(x) === 'Vencida sem baixa') ? 'crit' : g.some(x => !x.proof) ? 'warn' : 'ok';
+      return `<button type="button" data-act="dia" data-arg="${d}" class="${d.slice(0, 7) !== S.mes ? 'fora' : ''} ${d === dia(0) ? 'hoje' : ''} ${d === S.dia ? 'on' : ''}" aria-pressed="${d === S.dia}" aria-label="${br(d)}${d === dia(0) ? ', hoje' : ''}${g.length ? ', ' + plural(g.length, 'guia', 'guias') : ''}">${+d.slice(8)}${g.length ? `<i ${cor(st)}></i>` : ''}</button>`;
+    }).join('')}</div>`;
+}
+const abas = (act, lidos, n, um) => `<div class="chips" role="group" aria-label="${um}">${[['', 'Não lidos', n], ['1', 'Lidos', 0]].map(x => `<button type="button" data-act="${act}" data-arg="${x[0]}" class="${!!x[0] === lidos ? 'on' : ''}" aria-pressed="${!!x[0] === lidos}">${x[1]}${x[2] ? ` <b>${x[2]}</b>` : ''}</button>`).join('')}</div>`;
+function secaoOnvio() {
+  const g = guiasDia(S.dia), pub = S.pub.filter(p => p.lido === S.pubLidos), com = S.comunicados.filter(c => c.lido === S.comLidos || c.id === S.comAberto), cnd = S.perm.filter(d => d.tipo === 'certidao');
+  const bx = (act, arg, nome) => `<button type="button" class="btn btn-soft so-icone" data-act="${act}" data-arg="${arg}" aria-label="Baixar ${esc(nome)}">${icone('baixar')}</button>`;
+  return `<section id="onvio"><div class="onvio-topo"><div><h2>ONVIO-ARQUIVOS DIGITAIS</h2><p>Guias no calendário, documentos e comunicados publicados pela STARQIA.</p></div><a class="btn btn-ghost" href="https://onvio.com.br/" target="_blank" rel="noopener noreferrer">Abrir no Onvio</a></div><div class="onvio"><div>${painel('Calendário', 'Vencimento das guias publicadas.', `<div class="panel-body">${calendario()}<div class="cal-dia"><h4>${S.dia === dia(0) ? 'Hoje,' : 'Dia'} ${br(S.dia)}</h4>${g.length ? `<div class="list">${g.map(x => item('R$', x.proof ? 'green' : x.venc < dia(0) ? 'red' : 'orange', `${x.tipo} · ${money(x.valor)}`, sitGuia(x), bx('guia', x.id, 'guia ' + x.tipo))).join('')}</div>` : '<p class="dica">Nenhuma guia vence neste dia.</p>'}</div></div>`)}</div>
+    <div>${painel('Documentos', 'Baixar marca como lido.', `<div class="panel-body">${abas('pubtab', S.pubLidos, S.pub.filter(p => !p.lido).length, 'Documentos')}<div class="list rolagem">${pub.length ? pub.map(p => item('DOC', p.lido ? '' : 'green', nomePub(p), `${p.pasta} · ${br(p.em)}`, bx('baixapub', S.pub.indexOf(p), nomePub(p)))).join('') : '<div class="empty"><strong>Nenhum documento aqui.</strong></div>'}</div></div>`)}</div>
+    <div>${painel('Comunicados', 'Avisos da STARQIA.', `<div class="panel-body">${abas('comtab', S.comLidos, S.comunicados.filter(c => !c.lido).length, 'Comunicados')}<div class="coms">${com.length ? com.map(c => `<div><button type="button" data-act="comunicado" data-arg="${c.id}" aria-expanded="${c.id === S.comAberto}"><strong>${esc(c.titulo)}</strong><span>${br(c.em)}</span></button>${c.id === S.comAberto ? `<p>${esc(c.texto)}</p>` : ''}</div>`).join('') : '<div class="empty"><strong>Nenhum comunicado aqui.</strong></div>'}</div></div>`)}
+    ${painel('CND', 'Certidões da empresa.', `<div class="panel-body list">${cnd.length ? cnd.map(d => item('DOC', /Vencido/.test(sitDoc(d)) ? 'red' : sitDoc(d) === 'Em dia' ? 'green' : 'orange', d.nome, d.validade ? `${sitDoc(d)} · validade ${br(d.validade)}` : 'Sem validade informada', bx('baixar', 'perm:' + S.perm.indexOf(d), d.nome))).join('') : '<div class="empty"><strong>Nenhuma certidão.</strong></div>'}</div>`)}</div></div></section>`;
+}
 
-  function viewPendencias() {
-    var T = { pendente: ['warn', 'PENDENTE'], analise: ['off', 'EM ANÁLISE'], conferido: ['', 'CONFERIDO'] };
-    var n = P.pend.filter(function (d) { return d.st === 'pendente'; }).length;
-    return head(esc(DEMO.empresa), 'Envio de documentos e pendências', n ? 'A STARQIA está esperando ' + n + (n === 1 ? ' documento.' : ' documentos.') : 'Nenhuma pendência em aberto.') + aviso() +
-      '<input id="p-file" type="file" multiple hidden>' +
-      '<div class="card" style="flex:none"><div><div class="lbl" style="font-size:17px;padding-bottom:14px">Pedidos da STARQIA</div>' +
-      P.pend.map(function (d, i) {
-        var atras = d.st === 'pendente' && d.prazo < dia(0);
-        return linha(esc(d.nome), esc(d.obs) + ' · prazo ' + dataBr(d.prazo), (atras ? tag('bad', 'ATRASADO') : tag(T[d.st][0], T[d.st][1])) + (d.st === 'pendente' ? '<button class="btn ghost" type="button" id="env-' + i + '" data-enviar="' + i + '" aria-label="Enviar ' + esc(d.nome) + '">Enviar</button>' : ''));
-      }).join('') + '</div></div>' +
-      '<div class="card" style="flex:none"><div class="busca" style="justify-content:space-between;align-items:center"><div style="flex:1 1 260px"><div class="lbl" style="font-size:17px">Enviar outros documentos</div><p class="hint">Vários de uma vez, até ' + MAX_MB + ' MB cada. Não precisa classificar: a STARQIA organiza.</p></div><button class="btn" type="button" id="env-livre" data-enviar="-1">Escolher arquivos</button></div>' +
-      (P.envios.length ? '<div>' + P.envios.map(function (d, i) { return linha(esc(d.nome), esc(d.ref) + ' · enviado em ' + dataBr(d.em), tag('off', 'EM ANÁLISE') + '<button class="btn ghost" type="button" data-envio="' + i + '" aria-label="Baixar ' + esc(d.nome) + '">Baixar</button>'); }).join('') + '</div>' : '') +
-      '<p class="hint">Teste: nada é enviado de verdade. Os arquivos ficam só nesta aba.</p></div>';
-  }
-  function enviar(files) {
-    if (!files.length) return;
-    var grande = files.filter(function (f) { return f.size > MAX_MB * 1048576; });
-    P.msg = ''; P.erro = grande.length ? 'Passa de ' + MAX_MB + ' MB: ' + grande.map(function (f) { return f.name; }).join(', ') : '';
-    if (P.erro) return;
-    var d = P.pend[P.alvo];
-    P.envios = files.map(function (f) { return { nome: f.name, ref: d ? d.nome : 'Envio avulso', em: dia(0), file: f }; }).concat(P.envios);
-    if (d) d.st = 'analise';
-    P.msg = (files.length === 1 ? 'Documento recebido.' : files.length + ' documentos recebidos.') + ' A STARQIA vai conferir.';
-  }
+function telaContato() {
+  const t = S.tickets.find(x => x.n === S.ticketSel), fim = t && /Conclu/.test(t.st);
+  return `<section class="hero-grid"><div class="dark-panel"><div class="hero-content"><h2>Como podemos ajudar?</h2><p>Escreva com as suas palavras. A STARQIA encaminha para a pessoa certa.</p><textarea id="texto" aria-label="Sua solicitação" style="margin-top:18px">${esc(S.texto)}</textarea><div class="hero-actions">${btn('primary', 'abrir', 'Abrir chamado')}</div></div></div>
+    <div class="summary-card"><h3>Seus chamados</h3><p>Resposta em até 48 horas.</p><div class="meta-grid">${mini('Abertos', ticketsAtivos().length)}${mini('Com você', S.tickets.filter(x => x.st === 'Aguardando cliente').length)}${mini('Concluídos', S.tickets.length - ticketsAtivos().length)}</div></div></section>
+    <section class="content-grid">${painel('Chamados', 'Toque para ver a conversa.', lista(S.tickets.map(x => item('✦', x.n === S.ticketSel ? 'green' : 'blue', x.assunto, `Última mensagem em ${br(x.conversa[x.conversa.length - 1][1])}`, tag(x.st) + btn('soft', 'ticket', 'Ver', x.n, `aria-label="Ver chamado ${x.n}"`))), 'Nenhum chamado.'))}
+    ${painel(esc(t.assunto), 'Chamado ' + t.n, `<div class="panel-body"><div class="conversa">${t.conversa.map(c => `<div class="fala ${c[0] === 'Você' ? 'eu' : ''}"><b>${c[0]} · ${br(c[1])}</b>${esc(c[2])}</div>`).join('')}</div>${fim ? `<p class="dica">${t.nota ? `Sua avaliação: ${t.nota} de 5` : 'Como foi o atendimento?'}</p>${t.nota ? '' : `<div class="ck-a">${[1, 2, 3, 4, 5].map(n => btn('ghost', 'nota', n, n, `aria-label="Nota ${n}"`)).join('')}</div>`}` : `<textarea id="resposta" aria-label="Sua resposta" style="min-height:80px">${esc(S.resposta)}</textarea><div class="ck-a" style="margin-top:10px">${btn('primary', 'responder', 'Responder')}${btn('ghost', 'encerrar', 'Encerrar')}</div>`}</div>`)}</section>`;
+}
 
-  function viewProcuracoes() {
-    return head(esc(DEMO.empresa), 'Procurações eletrônicas', 'Indique em quais órgãos a empresa já autorizou a STARQIA. O escritório confere antes de marcar como ativa.') + aviso() +
-      '<div class="card" style="flex:none"><div>' + P.proc.map(function (d, i) {
-        var st = d.st === 'ativa' ? (d.ate && d.ate < dia(0) ? tag('bad', 'VENCIDA') : tag('', 'ATIVA')) : d.st === 'conferir' ? tag('off', 'EM CONFERÊNCIA') : tag('warn', 'FALTA INDICAR');
-        return linha(esc(d.nome), esc(d.uso) + (d.ate ? ' · validade ' + dataBr(d.ate) : ''), st + (d.st === 'falta' && P.procSel !== i ? '<button class="btn ghost" type="button" id="proc-' + i + '" data-proc="' + i + '" aria-label="Já autorizei: ' + esc(d.nome) + '">Já autorizei</button>' : '')) +
-          (P.procSel === i ? '<div class="note" style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px"><div class="field"><label for="proc-ate">Validade da procuração</label><input id="proc-ate" type="date" min="' + dia(0) + '" value="' + esc(P.procAte) + '"><span class="hint">Está no comprovante do órgão. Se não souber, deixe em branco.</span></div>' +
-            '<div class="acts" style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" id="proc-ok">Indicar</button><button class="btn ghost" type="button" id="proc-no" style="height:56px">Cancelar</button></div></div>' : '');
-      }).join('') + '</div><div class="note"><b>Ainda não autorizou?</b> Peça ao escritório o passo a passo do órgão. A STARQIA nunca pede a sua senha do gov.br.</div></div>';
-  }
+function telaGuias() {
+  const g = guiasDo(S.comp), sb = semBaixa(S.comp), f = emitidas(S.comp), imp = impostos(S.comp), a = sb.reduce((x, y) => x + y.valor, 0);
+  const carga = [C2, C1].map(c => [compNome(c).slice(0, 3), impostos(c), c]);
+  const max = Math.max(...carga.map(x => x[1]));
+  return `<section class="kpi-grid">${kpi('A pagar', money(a), plural(sb.length, 'guia sem comprovante', 'guias sem comprovante'), 'R$', 'orange')}${kpi('Impostos do mês', money(imp), 'Sem os honorários', '▧')}${kpi('Carga tributária', f ? pct(imp / f * 100) : '—', 'Impostos sobre o faturamento', '%', 'blue')}${kpi('Vencidas', sb.filter(x => x.venc < dia(0)).length, 'Sem baixa', '!', 'red')}</section>
+    <section class="content-grid">${painel('Guias do mês', compNome(S.comp), lista(g.map(x => item('R$', x.proof ? 'green' : 'orange', `${x.tipo} · ${money(x.valor)}`, `Vencimento ${br(x.venc)}${x.proof ? ' · ' + x.proof : ''}`, tag(sitGuia(x)) + btn('ghost', 'guia', 'Baixar', x.id, `aria-label="Baixar guia ${esc(x.tipo)}"`) + (x.proof ? '' : btn('soft', 'enviar', 'Enviar comprovante', x.id)))), 'Nenhuma guia publicada.'), btn('light', 'zip', 'Baixar todas'))}
+    ${painel('Impostos por mês', 'Últimas competências.', `<div class="panel-body"><div class="chart-bars">${carga.map(b => `<div class="bar-group"><span class="bar-value">${money(b[1])}</span><div class="bar" style="height:${Math.round(b[1] / max * 130)}px"></div><span class="bar-label">${b[0]}</span></div>`).join('')}</div></div>`)}</section>`;
+}
 
-  function viewOpenFinance() {
-    return head(esc(DEMO.empresa), 'Conexão Open Finance', 'Conecte as contas da empresa e os extratos chegam sozinhos para a contabilidade.') + aviso() +
-      '<div class="card" style="flex:none"><div>' + P.bancos.map(function (d, i) {
-        return linha(esc(d.nome), d.em ? 'Conectado em ' + dataBr(d.em) + ' · somente leitura' : 'Não conectado', d.em ? tag('', 'CONECTADO') + '<button class="btn ghost" type="button" id="banco-' + i + '" data-desconectar="' + i + '" aria-label="Desconectar ' + esc(d.nome) + '">Desconectar</button>' : P.bancoSel === i ? '' : '<button class="btn ghost" type="button" id="banco-' + i + '" data-banco="' + i + '" aria-label="Conectar ' + esc(d.nome) + '">Conectar</button>') +
-          (P.bancoSel === i ? '<div class="note" style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px"><div><b>O que a STARQIA vai ver:</b> saldos e extratos desta conta.<br><b>O que ela não pode fazer:</b> pagar, transferir ou contratar qualquer coisa.</div>' +
-            '<label class="chk"><input type="checkbox" id="banco-aceito"' + (P.aceito ? ' checked' : '') + '><span>Autorizo o compartilhamento dos extratos com a STARQIA.</span></label>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" id="banco-ok"' + (P.aceito ? '' : ' disabled') + '>Continuar no banco</button><button class="btn ghost" type="button" id="banco-no" style="height:56px">Cancelar</button></div><span class="hint">No sistema real, a senha é digitada só no site ou app do banco. Neste teste a conexão é simulada.</span></div>' : '');
-      }).join('') + '</div><p class="hint">Você pode desconectar quando quiser.</p></div>';
-  }
+function telaObrigacoes() {
+  const o = S.obr.filter(x => x.comp === S.comp), ok = o.filter(x => /Entregue/.test(x.st)).length;
+  return `<section class="hero-grid">${heroi(EMPRESA.regime, `A STARQIA entregou ${ok} de ${o.length} obrigações de ${compNome(S.comp)}.`, 'São as declarações enviadas ao governo em nome da empresa. Os pagamentos ficam em Guias e Impostos.', '')}<div class="summary-card"><h3>Você não precisa fazer nada aqui</h3><p>Se faltar algum dado seu, o pedido aparece em Documentos.</p><div style="margin-top:18px">${barra(Math.round(ok / o.length * 100))}</div></div></section>
+    ${painel('Entregas do mês', 'Recibos liberados para consulta.', lista(o.map(x => item(/Entregue/.test(x.st) ? '✓' : '…', /Entregue/.test(x.st) ? 'green' : 'purple', x.nome, x.em ? 'Entregue em ' + br(x.em) : 'Em andamento na STARQIA', tag(x.st) + (x.em ? btn('ghost', 'recibo', 'Recibo', x.nome, `aria-label="Baixar recibo ${esc(x.nome)}"`) : ''))), 'Nenhuma obrigação.'))}
+    <div id="fontes" style="margin-top:16px">${painel('Receita Federal e PGFN', `Consulta de ${br(dia(-1))}, em linguagem simples.`, `<div class="panel-body list">${fontes().filter(x => !x.perm).map(x => `<div class="item"><div class="item-icon ${x.st === 'ok' ? 'green' : 'blue'}">${icone(x.st === 'ok' ? 'check' : 'relogio')}</div><div class="item-text"><strong>${x.nome}: ${x.txt.toLowerCase()}</strong><span>${x.det}</span>${x.parc ? `<div style="max-width:320px;margin-top:9px">${barra(x.parc[0] / x.parc[1] * 100)}</div><span>${x.parc[0]} de ${x.parc[1]} parcelas pagas</span>` : ''}</div><div class="item-actions"><span class="fonte">${x.fonte}</span>${tag(SIT[x.st])}</div></div>`).join('')}</div>`)}</div>`;
+}
 
-  function viewAdd() {
-    return '<div class="card" style="flex:none"><div class="lbl" style="font-size:17px">Adicionar documentos</div>' +
-      '<div class="field"><label for="a-files">Arquivos</label><input id="a-files" type="file" multiple>' +
-      '<span class="hint">' + (A.files.length ? 'Selecionado: ' + esc(A.files.map(function (f) { return f.name; }).join(', ')) : 'Pode escolher vários de uma vez, até ' + MAX_MB + ' MB cada.') + '</span></div>' +
-      '<div class="field"><label for="a-tipo">Tipo de documento</label><select id="a-tipo"><option value="">Escolha o tipo</option>' +
-      TIPOS.map(function (t) { return '<option value="' + t[0] + '"' + (A.novoTipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label for="a-val">Validade (se houver)</label><input id="a-val" type="date" value="' + esc(A.validade) + '"></div>' +
-      (A.novoTipo === 'certificado' ? '<div class="note"><b>Nunca escreva a senha do certificado</b> no nome do arquivo nem em outro documento.</div>' : '') +
-      (A.erro ? '<div class="no" role="alert">' + esc(A.erro) + '</div>' : '') +
-      '<button class="btn" id="a-save" type="button">Guardar</button><button class="btn ghost" id="a-cancel" type="button">Cancelar</button></div>';
-  }
-  function viewArquivo() {
-    var lista = docsFiltrados();
-    function item(id, nome) {
-      var n = A.docs.filter(function (d) { return !id || d.tipo === id; }).length;
-      return '<button type="button" id="tipo-' + (id || 'todos') + '" data-tipo="' + id + '" aria-pressed="' + (A.tipo === id) + '"><span>' + nome + '</span><i>' + n + '</i></button>';
-    }
-    return head(esc(DEMO.empresa), 'Arquivo permanente', 'Os documentos que valem para a vida toda da empresa, sempre à mão. Os documentos do mês não entram aqui.') +
-      '<div class="arq"><div class="tipos" role="group" aria-label="Filtrar por tipo de documento">' + item('', 'Todos') + '<div class="eyebrow">Tipos de documento</div>' + TIPOS.map(function (t) { return item(t[0], t[1]); }).join('') + '</div>' +
-      '<div style="display:flex;flex-direction:column;gap:20px;min-width:0">' +
-      (A.msg ? '<div class="ok" role="status">' + esc(A.msg) + '</div>' : '') +
-      (A.add ? viewAdd() : '') +
-      '<div class="card" style="flex:none"><div class="busca"><div class="field"><label for="busca">Buscar por</label><input id="busca" type="text" placeholder="Nome do documento" value="' + esc(A.busca) + '"></div>' +
-      (A.busca || A.tipo ? '<button class="btn ghost" id="a-limpar" type="button" style="height:52px">Limpar</button>' : '') +
-      (A.add ? '' : '<button class="btn" id="a-add" type="button">Adicionar</button>') + '</div>' +
-      '<div><div class="lbl" style="font-size:17px;padding-bottom:14px">' + (A.tipo ? tipoNome(A.tipo) : 'Todos') + '</div>' +
-      (lista.length ? lista.map(function (d) {
-        return '<div class="doc"><div><b>' + esc(d.nome) + '</b><small>' + tipoNome(d.tipo) + ' · guardado em ' + dataBr(d.em) + ' por ' + esc(d.por) + (d.validade ? ' · validade ' + dataBr(d.validade) : '') + '</small></div>' +
-          '<div class="acts">' + situacao(d) + '<button class="btn ghost" type="button" data-baixar="' + A.docs.indexOf(d) + '" aria-label="Baixar ' + esc(d.nome) + '">Baixar</button></div></div>';
-      }).join('') : '<p class="sub">Nenhum documento encontrado.</p>') + '</div>' +
-      '<p class="hint">Teste: o que você adicionar fica só nesta aba e some ao sair ou recarregar.</p></div></div></div>';
-  }
-  function baixar(d) {
-    var blob = d.file || new Blob(['Documento fictício do ambiente de teste STARQIA: ' + d.nome], { type: 'text/plain;charset=utf-8' });
-    var a = document.createElement('a'), url = URL.createObjectURL(blob);
-    a.href = url; a.download = d.file ? d.nome : d.nome.replace(/\.pdf$/, '.txt');
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-  }
-  function guardar() {
-    var grande = A.files.filter(function (f) { return f.size > MAX_MB * 1048576; });
-    A.erro = !A.files.length ? 'Escolha pelo menos um arquivo.' : grande.length ? 'Passa de ' + MAX_MB + ' MB: ' + grande.map(function (f) { return f.name; }).join(', ') : !A.novoTipo ? 'Escolha o tipo de documento.' : '';
-    if (A.erro) return;
-    var novos = A.files.map(function (f) { return { tipo: A.novoTipo, nome: f.name, em: dia(0), validade: A.validade, por: 'Cliente', file: f }; });
-    A.docs = novos.concat(A.docs);
-    A.msg = novos.length === 1 ? 'Documento guardado.' : novos.length + ' documentos guardados.';
-    A.tipo = A.novoTipo; A.busca = ''; A.add = false; A.files = []; A.novoTipo = ''; A.validade = '';
-  }
-  function wireAreas(go) {
-    function redo(id) { render(id); wire(); }
-    function cada(attr, fn) { app.querySelectorAll('[data-' + attr + ']').forEach(function (b) { b.onclick = function () { fn(b.getAttribute('data-' + attr)); }; }); }
-    app.querySelectorAll('[data-area]').forEach(function (b) { b.onclick = go(function () { irPara(b.getAttribute('data-area')); }); });
-    on('dados-ok', function () { P.dadosOk = true; redo(); });
-    var f = document.getElementById('p-file');
-    cada('enviar', function (i) { P.alvo = +i; f.click(); });
-    if (f) f.onchange = function () { enviar(Array.prototype.slice.call(f.files)); redo('env-livre'); };
-    cada('envio', function (i) { baixar(P.envios[+i]); });
-    cada('proc', function (i) { P.procSel = +i; P.procAte = ''; P.msg = ''; redo('proc-ate'); });
-    var d = document.getElementById('proc-ate');
-    if (d) d.onchange = function () { P.procAte = d.value; };
-    on('proc-no', function () { var i = P.procSel; P.procSel = -1; P.erro = ''; redo('proc-' + i); });
-    on('proc-ok', function () {
-      P.erro = P.procAte && P.procAte < dia(0) ? 'Essa procuração já venceu. Confira a data ou faça uma nova.' : '';
-      if (P.erro) return redo('proc-ate');
-      var x = P.proc[P.procSel]; x.st = 'conferir'; x.ate = P.procAte; P.procSel = -1;
-      P.msg = x.nome + ': indicada. A STARQIA vai conferir.'; redo();
-    });
-    cada('banco', function (i) { P.bancoSel = +i; P.aceito = false; P.msg = ''; redo('banco-aceito'); });
-    var c = document.getElementById('banco-aceito');
-    if (c) c.onchange = function () { P.aceito = c.checked; redo('banco-aceito'); };
-    on('banco-no', function () { var i = P.bancoSel; P.bancoSel = -1; redo('banco-' + i); });
-    on('banco-ok', function () { var i = P.bancoSel; P.bancos[i].em = dia(0); P.bancoSel = -1; P.msg = P.bancos[i].nome + ' conectado (simulação).'; redo('banco-' + i); });
-    cada('desconectar', function (i) { P.bancos[+i].em = ''; P.msg = P.bancos[+i].nome + ' desconectado.'; redo('banco-' + i); });
-  }
-  function wireArquivo(go) {
-    function redo(id) { render(id); wire(); }
-    app.querySelectorAll('[data-tipo]').forEach(function (b) { b.onclick = function () { A.tipo = b.dataset.tipo; A.msg = ''; redo(b.id); }; });
-    app.querySelectorAll('[data-baixar]').forEach(function (b) { b.onclick = function () { baixar(A.docs[+b.dataset.baixar]); }; });
-    var q = document.getElementById('busca');
-    if (q) q.oninput = function () { var pos = q.selectionStart; A.busca = q.value; A.msg = ''; render('busca', pos); wire(); };
-    on('a-limpar', function () { A.busca = ''; A.tipo = ''; redo('busca'); });
-    on('a-add', function () { A.add = true; A.msg = ''; A.novoTipo = A.tipo; redo('a-files'); });
-    on('a-cancel', function () { A.add = false; A.files = []; A.novoTipo = ''; A.validade = ''; A.erro = ''; redo('a-add'); });
-    on('a-save', function () { guardar(); redo(A.erro ? 'a-save' : 'a-add'); });
-    var f = document.getElementById('a-files'), t = document.getElementById('a-tipo'), v = document.getElementById('a-val');
-    if (f) f.onchange = function () { A.files = Array.prototype.slice.call(f.files); A.erro = ''; redo('a-files'); };
-    if (t) t.onchange = function () { A.novoTipo = t.value; A.erro = ''; redo('a-tipo'); };
-    if (v) v.onchange = function () { A.validade = v.value; };
-    on('nav-out', go(sair));
-  }
-  function sair() { S.stage = 'login'; S.nf = 'cnpj'; S.senha = ''; S.cnpj = ''; S.result = ''; zeraArquivo(); zeraAreas(); }
+function telaNotas() {
+  if (S.nf) return telaEmitir();
+  const todas = S.notas.filter(n => n.comp === S.comp), n = todas.filter(x => !S.notaTipo || x.tipo === S.notaTipo);
+  return `<section class="kpi-grid">${kpi('Faturamento', money(emitidas(S.comp)), 'Notas emitidas válidas', 'R$')}${kpi('Emitidas', todas.filter(x => x.tipo === 'Emitida').length, 'No mês', '◇', 'blue')}${kpi('Recebidas', todas.filter(x => x.tipo === 'Recebida').length, 'No mês', '◇', 'purple')}${kpi('Fora do prazo', todas.filter(x => x.st === 'Fora do prazo').length, 'Chegaram atrasadas', '!', 'orange')}</section>
+    ${painel('Notas do mês', compNome(S.comp), `<div class="panel-body"><div class="chips" role="group" aria-label="Filtrar notas">${[['', 'Todas'], ['Emitida', 'Emitidas'], ['Recebida', 'Recebidas']].map(t => `<button type="button" aria-pressed="${S.notaTipo === t[0]}" class="${S.notaTipo === t[0] ? 'on' : ''}" data-act="notatipo" data-arg="${t[0]}">${t[1]}</button>`).join('')}</div></div><div class="table-wrap"><table><thead><tr><th>Número</th><th>Tipo</th><th>Cliente ou fornecedor</th><th>Emissão</th><th>Situação</th><th class="num">Valor</th></tr></thead><tbody>${n.map(x => `<tr><td><strong>${x.n}</strong></td><td>${x.tipo}</td><td>${esc(x.com)}</td><td>${br(x.em)}</td><td>${tag(x.st)}</td><td class="num">${money(x.valor)}</td></tr>`).join('')}</tbody></table></div>`, `<div class="ck-a">${btn('light', 'enviar', 'Enviar XML ou PDF', 'nota')}${btn('primary', 'nf', 'Emitir NFS-e', 'form')}</div>`)}`;
+}
+const dl = l => `<dl>${l.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+const FASES = ['Nota montada', 'Assinada com o certificado', 'Enviada à Sefin Nacional', 'NFS-e autorizada', 'Cópia enviada por e-mail'];
+function telaEmitir() {
+  const voltar = btn('ghost', 'nf', 'Voltar às notas', '');
+  if (!S.proc.some(p => p.id === 'nfse' && p.st === 'ativa')) return painel('Falta a procuração', 'Sem ela a STARQIA não pode emitir.', `<div class="panel-body">${btn('primary', 'rota', 'Ver checklist', 'permanente')}</div>`, voltar);
+  const v = num(S.nfValor);
+  if (S.nf === 'form') return `<section class="content-grid">${painel('Emitir NFS-e', 'Passo 1 de 2 · preencher', `<div class="panel-body form"><div><span class="rot">Para quem</span><div class="fixo"><strong>${TOMADOR.nome}</strong>CNPJ ${TOMADOR.cnpj}</div></div><div><span class="rot">Tipo de serviço</span><div class="fixo"><strong>${SERVICO}</strong>Modelo criado a partir de uma nota anterior</div></div><div><label for="nf-desc">Descrição na nota</label><input class="input" id="nf-desc" value="${esc(S.nfDesc)}"></div><div><label for="nf-valor">Valor (R$)</label><input class="input" id="nf-valor" inputmode="decimal" value="${esc(S.nfValor)}"></div>${btn('primary', 'nfrevisar', 'Revisar a nota')}</div>`, voltar)}
+    ${painel('Tributação automática', 'A STARQIA preenche. Você não mexe aqui.', `<div class="panel-body">${dl(TAX)}</div>`)}</section>`;
+  if (S.nf === 'revisar') return `<section class="content-grid">${painel('Confira antes de emitir', 'Passo 2 de 2 · nada foi emitido ainda', `<div class="panel-body"><div class="kpi-value" style="margin-bottom:14px">${money(v)}</div>${dl([['Quem emite', EMPRESA.nome + ' · ' + EMPRESA.cnpj], ['Para quem', TOMADOR.nome + ' · ' + TOMADOR.cnpj], ['Serviço', SERVICO], ['Descrição', S.nfDesc]].concat(TAX))}</div>`, btn('ghost', 'nf', 'Corrigir', 'form'))}
+    ${painel('Autorizar', 'Só depois disso a nota sai.', `<div class="panel-body form"><label class="aceite">${caixa('nfConferi', '', S.nfConferi, 'Conferi os dados da nota')} Conferi tomador, serviço, descrição e valor.</label><div><label for="nf-cod">Código do app autenticador</label><input class="input" id="nf-cod" inputmode="numeric" maxlength="6" value="${S.nfCodigo}"><p class="dica">Teste: quaisquer 6 números servem.</p></div>${btn('primary', 'nfemitir', 'Autorizar emissão')}</div>`)}</section>`;
+  const fim = S.nfFase >= FASES.length;
+  return painel(fim ? 'Simulação concluída' : 'Simulando a emissão…', 'Nenhuma nota real foi emitida.', `<div class="panel-body"><ul class="fases">${FASES.map((f, i) => `<li>${marca(S.nfFase > i)} ${f}</li>`).join('')}</ul></div>`, fim ? voltar : '');
+}
 
-  function render(focusId, caret) {
-    var v = { login: viewLogin, cnpj: viewCnpj, form: viewForm, review: viewReview, done: viewDone, arquivo: viewArquivo, onboarding: viewOnboarding, pendencias: viewPendencias, procuracoes: viewProcuracoes, openfinance: viewOpenFinance }[S.stage]();
-    app.innerHTML = (S.stage === 'login' ? '' : viewNav()) + v;
-    if (focusId) {
-      var el = document.getElementById(focusId);
-      if (el) { el.focus(); try { el.setSelectionRange(caret, caret); } catch (e) {} }
-    }
+function telaContabil() {
+  const d = DRE[S.comp], a = DRE[C2], liq = x => x.receita - x.imp - x.custo - x.desp, comA = S.comp === C1, m = S.mov.filter(x => x.em.slice(0, 7) === S.comp);
+  const rows = [['Receita bruta', d.receita, a.receita], ['Impostos e deduções', -d.imp, -a.imp], ['Custos', -d.custo, -a.custo], ['Despesas', -d.desp, -a.desp], ['Resultado líquido', liq(d), liq(a)]];
+  return `<section class="kpi-grid">${kpi('Receita', money(d.receita), compNome(S.comp), 'R$')}${kpi('Impostos', money(d.imp), pct(d.imp / d.receita * 100) + ' da receita', '▧', 'orange')}${kpi('Custos e despesas', money(d.custo + d.desp), pct((d.custo + d.desp) / d.receita * 100) + ' da receita', '↓', 'red')}${kpi('Resultado', money(liq(d)), 'Margem de ' + pct(liq(d) / d.receita * 100), '✓')}</section>
+    <section class="content-grid">${painel('DRE gerencial', 'Do balancete processado pela STARQIA.', `<div class="table-wrap"><table><thead><tr><th>Conta</th><th class="num">Valor</th><th class="num">% da receita</th>${comA ? '<th class="num">Variação no mês</th>' : ''}</tr></thead><tbody>${rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="num ${r[1] < 0 ? 'bad' : 'good'}">${money(r[1])}</td><td class="num">${pct(Math.abs(r[1]) / d.receita * 100)}</td>${comA ? `<td class="num">${(Math.abs(r[1]) >= Math.abs(r[2]) ? '+' : '−') + pct(Math.abs((Math.abs(r[1]) - Math.abs(r[2])) / r[2] * 100))}</td>` : ''}</tr>`).join('')}</tbody></table></div>`)}
+    ${painel('Resumo do mês', 'Escrito por IA e aprovado pela STARQIA (exemplo).', `<div class="panel-body"><p class="texto">De cada R$ 100 que entraram, sobraram ${money(liq(d) / d.receita * 100)}. Os custos com fornecedores e folha são o maior peso.</p></div>`)}</section>
+    <div style="margin-top:18px">${painel('Movimentações do banco', conectado() ? 'Recebidas pelo Open Finance (simulação).' : 'Nenhum banco conectado.', conectado() ? (m.length ? `<div class="table-wrap"><table><thead><tr><th>Data</th><th>Histórico</th><th>Categoria</th><th>Documento</th><th class="num">Valor</th></tr></thead><tbody>${m.map(x => `<tr><td>${br(x.em)}</td><td><strong>${esc(x.nome)}</strong></td><td>${x.cat}</td><td>${x.doc ? esc(x.doc) : tag('Sem documento')}</td><td class="num ${x.valor < 0 ? 'bad' : 'good'}">${money(x.valor)}</td></tr>`).join('')}</tbody></table></div>` : lista([], 'Sem movimentações neste mês.')) : `<div class="panel-body"><p class="texto">Conecte uma conta no checklist do Arquivo Permanente para ver o extrato aqui.</p><div style="margin-top:14px">${btn('primary', 'irbloco', 'Conectar banco', 'of')}</div></div>`)}</div>`;
+}
+
+// ---------- montagem
+const TELAS = { geral: telaGeral, documentos: telaDocumentos, permanente: telaPermanente,  contato: telaContato, guias: telaGuias, obrigacoes: telaObrigacoes, notas: telaNotas, contabil: telaContabil };
+function render(foco) {
+  const root = $('root'), ativo = document.activeElement, id = foco || (ativo && ativo.id), chave = !id && ativo && ativo.dataset ? [ativo.dataset.act, ativo.dataset.chk, ativo.dataset.arg] : null;
+  let pos = null; try { pos = ativo.selectionStart; } catch (e) { /* campo sem seleção */ }
+  if (!S.in) root.innerHTML = telaLogin();
+  else {
+    const r = ROTAS.find(x => x[0] === S.rota), nums = { documentos: pendAbertas().length, permanente: totalCheck().falta, guias: semBaixa(S.comp).length, contato: S.tickets.filter(t => t.st === 'Aguardando cliente').length };
+    root.innerHTML = `<div class="app"><aside class="sidebar ${S.menu ? 'aberta' : ''}"><div class="brand">${MARCA}<button type="button" class="abre" data-act="menu" aria-expanded="${S.menu}">Menu</button></div>
+      <div class="client-switch"><small>Empresa conectada</small><strong>${EMPRESA.nome}</strong><span>CNPJ ${EMPRESA.cnpj}</span></div>
+      <nav class="menu" aria-label="Portal do cliente">${ROTAS.map(x => `<button type="button" data-act="rota" data-arg="${x[0]}" class="${x[0] === S.rota ? 'active' : ''}" ${x[0] === S.rota ? 'aria-current="page"' : ''}>${icone(x[1])}${x[2]}${nums[x[0]] ? `<i aria-label="${plural(nums[x[0]], 'item pendente', 'itens pendentes')}">${nums[x[0]]}</i>` : ''}</button>`).join('')}<button type="button" class="atalho" data-act="irOnvio">${icone('agenda')}Onvio-Arquivos Digitais</button></nav>
+      <div class="pe"><button type="button" data-act="tema">${claro() ? 'Modo escuro' : 'Modo claro'}</button><button type="button" data-act="sair">Sair</button></div></aside>
+      <main class="main"><header class="topbar"><div class="page-title"><h1>${S.rota === 'geral' ? saudacao() : r[2]}</h1><p>${S.rota === 'geral' ? 'Esta é a visão 360 da sua empresa.' : r[3]}</p></div>${S.rota === 'geral' ? `<div class="ck-a" style="margin-left:auto">${btn('primary', 'rota', 'Enviar documentos', 'documentos')}${btn('ghost', 'emitir', 'Emitir NFS-e')}</div>` : ''}${S.rota === 'permanente' || S.rota === 'contato' ? '' : `<div class="compet"><label for="comp">Competência</label><select class="select" id="comp">${[C1, C2].map(c => `<option value="${c}" ${c === S.comp ? 'selected' : ''}>${compNome(c)}</option>`).join('')}</select></div>`}</header>
+      ${S.msg ? `<p class="aviso" role="status">${esc(S.msg)}</p>` : ''}${S.erro ? `<p class="aviso ruim" role="alert">${esc(S.erro)}</p>` : ''}${TELAS[S.rota]()}<p class="rodape">Teste: o que você enviar fica só nesta aba e some ao sair ou recarregar.</p></main></div><input id="arquivo" type="file" multiple hidden>`;
   }
-  function on(id, fn) { var e = document.getElementById(id); if (e) e.onclick = fn; }
-  function bind(id, key, clean) {
-    var e = document.getElementById(id);
-    if (!e) return;
-    e.oninput = function () {
-      var raw = e.value, val = clean ? clean(raw) : raw;
-      S[key] = val;
-      if (key === 'cnpj') S.result = '';
-      var pos = key === 'cnpj' ? mask(S.cnpj).length : Math.min(e.selectionStart, val.length);
-      render(id, pos);
-      wire();
-    };
+  let el = id && $(id);
+  if (!el && chave && (chave[0] || chave[1])) el = [...root.querySelectorAll(chave[0] ? '[data-act]' : '[data-chk]')].find(e => (e.dataset.act === chave[0] && e.dataset.chk === chave[1]) && e.dataset.arg === chave[2]);
+  if (el) { el.focus({ preventScroll: true }); if (pos !== null) try { el.setSelectionRange(pos, pos); } catch (e) { /* idem */ } }
+}
+function ir(rota) { S.rota = rota; S.menu = false; S.nf = ''; S.add = false; S.files = []; S.bancoSel = -1; render(); window.scrollTo(0, 0); }
+const saudacao = () => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
+const vai = id => { const e = $(id); if (e) e.scrollIntoView({ block: 'start' }); };
+
+function baixarBlob(nome, file) {
+  const a = document.createElement('a'), url = URL.createObjectURL(file || new Blob(['Arquivo fictício do ambiente de teste STARQIA: ' + nome], { type: 'text/plain;charset=utf-8' }));
+  a.href = url; a.download = file ? nome : nome.replace(/\.\w{3,4}$/, '') + '.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function grandes(files) { const g = files.filter(f => f.size > MAX_MB * 1048576); return g.length ? `Passa de ${MAX_MB} MB: ${g.map(f => f.name).join(', ')}` : ''; }
+function receber(files, alvo) {
+  if (!files.length) return;
+  S.msg = ''; S.erro = grandes(files); if (S.erro) return render();
+  const g = S.guias.find(x => x.id === alvo), p = S.pend.find(x => x.id === alvo);
+  if (g) { g.proof = files[0].name; S.msg = `Comprovante de ${g.tipo} enviado.`; }
+  else {
+    S.docs = files.map(f => ({ nome: f.name, comp: p ? p.comp : S.comp, em: dia(0), aberto: '', st: 'Em análise', file: f })).concat(S.docs);
+    if (p) p.st = 'Em análise';
+    S.msg = (files.length === 1 ? 'Documento recebido.' : files.length + ' documentos recebidos.') + ' A STARQIA vai conferir.';
   }
-  function wire() {
-    bind('email', 'email'); bind('senha', 'senha'); bind('desc', 'desc');
-    bind('cnpj', 'cnpj', function (t) { return t.replace(/\D/g, '').slice(0, 14); });
-    bind('valor', 'valor', function (t) { return t.replace(/[^0-9.,]/g, ''); });
-    bind('codigo', 'codigo', function (t) { return t.replace(/\D/g, '').slice(0, 6); });
-    var c = document.getElementById('conferi');
-    if (c) c.onchange = function () { S.conferi = c.checked; render('conferi'); wire(); };
-    function go(fn) { return function () { fn(); render(); wire(); window.scrollTo(0, 0); }; }
-    on('go-login', go(function () { S.stage = 'cnpj'; }));
-    on('go-back', go(sair));
-    wireArquivo(go); wireAreas(go);
-    on('go-check', go(function () { S.result = S.cnpj === DEMO.cnpj ? 'ok' : 'no'; }));
-    on('go-form', go(function () { S.stage = 'form'; }));
-    on('t-add', function () { S.addT = !S.addT; render('t-add'); wire(); });
-    on('s-add', function () { S.addS = !S.addS; render('s-add'); wire(); });
-    on('go-review', go(function () { S.stage = 'review'; S.conferi = false; S.codigo = ''; }));
-    on('go-edit', go(function () { S.stage = 'form'; }));
-    on('go-auth', function () {
-      S.stage = 'done'; S.phase = 0; render(); wire(); window.scrollTo(0, 0);
-      [1, 2, 3, 4, 5].forEach(function (p) { setTimeout(function () { S.phase = p; if (S.stage === 'done') { render(); wire(); } }, p * 700); });
-    });
-    on('go-reset', go(function () { S.stage = 'form'; S.phase = 0; S.conferi = false; S.codigo = ''; }));
+  render();
+}
+
+const ACOES = {
+  rota: ir, menu() { S.menu = !S.menu; render(); }, sair() { S = inicio(); render('email'); },
+  enviar(a) { S.alvo = a; $('arquivo').multiple = !S.guias.some(g => g.id === a); $('arquivo').click(); },
+  baixar(a) { const [l, i] = a.split(':'), d = S[l][+i]; baixarBlob(d.nome, d.file); },
+  mes(a) { const [y, m] = S.mes.split('-').map(Number); S.mes = iso(new Date(y, m - 1 + +a, 1)).slice(0, 7); render(); }, dia(a) { S.dia = a; S.mes = a.slice(0, 7); render(); },
+  pubtab(a) { S.pubLidos = !!a; render(); }, comtab(a) { S.comLidos = !!a; S.comAberto = 0; render(); },
+  baixapub(a) { const p = S.pub[+a]; baixarBlob(nomePub(p)); if (!p.lido) { p.lido = true; } render(); },
+  comunicado(a) { S.comAberto = S.comAberto === +a ? 0 : +a; S.comunicados.find(c => c.id === +a).lido = true; render(); },
+  guia(a) { const g = S.guias.find(x => x.id === a), p = S.pub.find(x => x.guia === a); if (p && !p.lido) { p.lido = true; render(); } baixarBlob(`${g.tipo} ${g.comp}`); }, recibo(a) { baixarBlob(`Recibo ${a} ${S.comp}`); }, zip() { baixarBlob(`Guias ${S.comp}`); },
+  // checklist
+  irOnvio() { ir('geral'); vai('onvio'); }, tudo() { S.tudo = !S.tudo; render(); }, fontes() { ir('obrigacoes'); vai('fontes'); }, add360(a) { ir('permanente'); ACOES.add(a); },
+  tema() { const c = !claro(); if (c) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme; try { localStorage.setItem('starqia-tema', c ? 'claro' : 'escuro'); } catch (e) { /* sem armazenamento */ } render(); },
+  irbloco(a) { ir('permanente'); vai('bloco-' + a); },
+  banco(a) { S.bancoSel = +a; S.aceito = false; render(); },
+  conectar(a) { S.bancos[+a].em = dia(0); S.bancoSel = -1; S.msg = S.bancos[+a].nome + ' conectado (simulação).'; render(); },
+  desconectar(a) { S.bancos[+a].em = ''; S.msg = S.bancos[+a].nome + ' desconectado.'; render(); },
+  // documentos permanentes
+  filtro(a) { S.arqTipo = a; render(); }, limpar() { S.arqTipo = ''; S.busca = ''; render('busca'); },
+  tipoperm(a) { S.busca = ''; S.arqTipo = a; ir('permanente'); vai('docs-perm'); },
+  add(a) { S.add = true; S.novoTipo = a; S.files = []; S.validade = ''; render('a-files'); vai('docs-perm'); },
+  fechar() { S.add = false; S.files = []; render(); },
+  guardar() {
+    S.erro = !S.files.length ? 'Escolha pelo menos um arquivo.' : grandes(S.files) || (S.novoTipo ? '' : 'Escolha o tipo de documento.');
+    if (!S.erro) { S.perm = S.files.map(f => ({ tipo: S.novoTipo, nome: f.name, em: dia(0), validade: S.validade, por: 'Cliente', file: f })).concat(S.perm); S.msg = S.files.length === 1 ? 'Documento guardado.' : S.files.length + ' documentos guardados.'; S.arqTipo = S.novoTipo; S.busca = ''; S.add = false; S.files = []; }
+    render(); if (S.erro) window.scrollTo(0, 0);
+  },
+  // chamados
+  ticket(a) { S.ticketSel = +a; S.resposta = ''; if (S.rota !== 'contato') ir('contato'); else render(); },
+  abrir() {
+    const t = S.texto.trim(); if (t.length < 12) { S.erro = 'Conte um pouco mais sobre o que você precisa.'; return render('texto'); }
+    const n = Math.max(...S.tickets.map(x => x.n)) + 1; S.tickets.unshift({ n, assunto: t.split(/[.!?\n]/)[0].slice(0, 70), st: 'Aberto', nota: 0, conversa: [['Você', dia(0), t]] }); S.ticketSel = n; S.texto = ''; S.msg = `Chamado ${n} aberto.`; render();
+  },
+  responder() { const t = S.tickets.find(x => x.n === S.ticketSel), r = S.resposta.trim(); if (!r) { S.erro = 'Escreva a resposta.'; return render('resposta'); } t.conversa.push(['Você', dia(0), r]); t.st = 'Em análise'; S.resposta = ''; S.msg = 'Resposta enviada.'; render(); },
+  encerrar() { S.tickets.find(x => x.n === S.ticketSel).st = 'Concluído'; render(); }, nota(a) { S.tickets.find(x => x.n === S.ticketSel).nota = +a; S.msg = 'Obrigado pela avaliação.'; render(); },
+  // notas
+  emitir() { ir('notas'); ACOES.nf('form'); }, notatipo(a) { S.notaTipo = a; render(); }, nf(a) { S.nf = a; S.nfConferi = false; S.nfCodigo = ''; render(); window.scrollTo(0, 0); },
+  nfrevisar() { if (!S.nfDesc.trim() || num(S.nfValor) <= 0) { S.erro = 'Preencha a descrição e um valor maior que zero.'; return render(); } ACOES.nf('revisar'); },
+  nfemitir() {
+    if (!S.nfConferi || !/^\d{6}$/.test(S.nfCodigo)) { S.erro = 'Marque que conferiu e digite o código de 6 números.'; return render(); }
+    const sessao = S; S.nf = 'fim'; S.nfFase = 0; render(); window.scrollTo(0, 0);
+    FASES.forEach((_, i) => setTimeout(() => {
+      sessao.nfFase = i + 1;
+      if (i === FASES.length - 1) { const h = dia(0); sessao.notas.unshift({ n: String(Math.max(...sessao.notas.filter(x => x.tipo === 'Emitida').map(x => +x.n)) + 1), tipo: 'Emitida', com: TOMADOR.nome, em: h, comp: sessao.comp, valor: num(sessao.nfValor), st: 'Capturada' }); }
+      if (S === sessao && S.nf === 'fim') render();
+    }, (i + 1) * 600));
   }
-  render(); wire();
+};
+const MARCAS = {
+  proc(i, on) { const p = S.proc[+i]; p.st = on ? 'conferir' : ''; p.ate = ''; if (on) S.msg = p.nome + ': indicada. A STARQIA vai conferir.'; }, onb(k, on) { S.onb[k] = on; }, aceito(_, on) { S.aceito = on; }, nfConferi(_, on) { S.nfConferi = on; }
+};
+
+// ---------- eventos (uma vez só, por delegação)
+const root = $('root');
+root.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; if (b.dataset.act !== 'menu') { S.msg = ''; S.erro = ''; } ACOES[b.dataset.act](b.dataset.arg); });
+root.addEventListener('submit', e => { e.preventDefault(); S.email = $('email').value.trim(); S.erro = S.email && $('senha').value ? '' : 'Preencha e-mail e senha.'; if (!S.erro) S.in = true; render(); window.scrollTo(0, 0); });
+root.addEventListener('input', e => { const m = { texto: 'texto', resposta: 'resposta', 'nf-desc': 'nfDesc', 'nf-valor': 'nfValor', 'nf-cod': 'nfCodigo' }[e.target.id]; if (m) S[m] = e.target.value; if (e.target.id === 'busca') { S.busca = e.target.value; render(); } });
+root.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.chk) { S.msg = S.erro = ''; MARCAS[t.dataset.chk](t.dataset.arg, t.checked); render(); }
+  else if (t.dataset.ate) S.proc[+t.dataset.ate].ate = t.value;
+  else if (t.id === 'comp') { S.comp = t.value; S.msg = ''; render(); }
+  else if (t.id === 'arquivo') receber([...t.files], S.alvo);
+  else if (t.id === 'a-files') { S.files = [...t.files]; S.erro = ''; render(); }
+  else if (t.id === 'a-tipo') { S.novoTipo = t.value; render(); }
+  else if (t.id === 'a-val') S.validade = t.value;
+});
+root.addEventListener('dragover', e => { if (e.target.closest('#drop')) e.preventDefault(); });
+root.addEventListener('drop', e => { if (e.target.closest('#drop')) { e.preventDefault(); receber([...e.dataTransfer.files], 'livre'); } });
+render();
 })();
 </script>
 </body>
