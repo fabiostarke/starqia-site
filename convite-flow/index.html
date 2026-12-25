@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- Página só para convidados: nenhum menu, botão ou mapa do site aponta para cá. -->
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<meta name="referrer" content="no-referrer"/>
+<title>STARQIA Flow | Sua empresa em 360 graus</title>
+<meta name="theme-color" content="#0d0b05"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"/>
+<style>
+:root{color-scheme:dark;--bg:#0d0b05;--sup:#16130b;--linha:#332d1d;--tx:#f4f6f5;--tx2:#b9b5a5;--v:#19d46b}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden}
+.w{width:min(1180px,100% - 44px);margin-inline:auto}
+.marca{display:flex;align-items:center;gap:12px;font:700 17px "Space Mono",monospace}.marca svg{width:30px;color:var(--v)}.marca b{font:700 17px Montserrat;color:var(--v)}
+h1,h2{line-height:1.1;letter-spacing:-.03em;text-wrap:balance}h1{font-size:clamp(38px,5.4vw,68px);font-weight:800}h2{font-size:clamp(28px,3.4vw,42px);font-weight:800}
+p{color:var(--tx2);font-size:17px;text-wrap:pretty}em{font-style:normal;color:var(--v)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:26px;font-weight:700;font-size:16px;text-decoration:none;color:var(--tx);border:1px solid #5a5240}
+.bt:hover{border-color:var(--v)}.bt.p{background:var(--v);border-color:var(--v);color:#06140c}.bt.p:hover{background:#4de28f}.bt:focus-visible,video:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+header{background:radial-gradient(900px 620px at 78% 46%,#0d3a20,transparent)}
+.topo{padding:26px 0}.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding:28px 0 84px}.hero p{margin-top:22px;max-width:52ch;font-size:18px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:940/960}
+.video{padding:84px 0;background:#090805;text-align:center}.video video{display:block;width:100%;max-width:960px;margin:34px auto 0;border-radius:18px;border:1px solid var(--linha);background:#000}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:60px 0}.item:nth-child(even) .tx{order:2}.item canvas{max-width:520px;margin-inline:auto}.item p{margin-top:16px;max-width:48ch}.lista{padding:44px 0}
+.breve{display:inline-block;margin-bottom:12px;padding:4px 14px;border-radius:14px;background:#1c2536;color:#a9c4ff;font-size:14px;font-weight:700}
+.entrar{background:#0f3a22;padding:84px 0}.entrar ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:38px;counter-reset:n}.entrar li{counter-increment:n;border-top:2px solid #2f6b48;padding-top:18px}.entrar li:before{content:counter(n);display:block;font-size:34px;font-weight:800;color:var(--v);line-height:1.2}.entrar li p,.entrar .nota{color:#d3e2d9;font-size:16px}.entrar .nota{margin-top:30px}
+footer{padding:30px 0 44px}footer p{font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:34px;padding:14px 0 56px}.hero canvas{max-width:460px;margin-inline:auto}.item{grid-template-columns:minmax(0,1fr);gap:26px;padding:38px 0}.item:nth-child(even) .tx{order:0}.video,.entrar{padding:56px 0}.entrar ol{grid-template-columns:minmax(0,1fr);gap:24px}.acoes .bt{flex:1 1 100%}p,.hero p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w topo"><div class="marca"><svg viewBox="238 243 615 618" aria-hidden="true"><path d="M853 277.5H338.5A66 66 0 0 0 272.5 343.5V691H612A68.5 68.5 0 0 0 612 554H478A68.5 68.5 0 0 1 478 416.5H819V761A66 66 0 0 1 753 827H238" fill="none" stroke="currentColor" stroke-width="72"/></svg><span>STARQIA <b>Flow</b></span></div></div>
+  <div class="w hero">
+    <div><h1>Sua empresa em <em>360 graus</em>.</h1><p>Sua contabilidade trabalha todo dia. No STARQIA Flow, você vê esse trabalho: o que foi entregue, o que vence e o que depende de você.</p>
+      <div class="acoes"><a class="bt p" href="https://portal-starqia.web.app">Abrir o portal</a><a class="bt" href="#video">Ver o vídeo</a></div></div>
+    <canvas data-demo="visao" width="940" height="960" role="img" aria-label="Demonstração da visão 360: faturamento, guias do mês, notas emitidas e áreas em dia"></canvas>
+  </div>
+</header>
+<main>
+<section class="video" id="video"><div class="w"><h2>O portal em meio minuto</h2>
+  <video controls playsinline preload="none" width="1920" height="1080" poster="capa-video.jpg" src="starqia-flow.mp4" aria-label="Vídeo de apresentação do STARQIA Flow"></video></div></section>
+<div class="w lista">
+  <section class="item"><div class="tx"><h2>Cada obrigação entregue, com <em>data e protocolo</em></h2><p>Fiscal, contábil e folha, mês a mês. Você vê o prazo, o dia da entrega e abre o recibo ou a declaração.</p></div><canvas data-demo="entregas" width="940" height="960" role="img" aria-label="Demonstração das entregas do mês com data e protocolo"></canvas></section>
+  <section class="item"><div class="tx"><h2>Débitos e guias vencidas <em>acompanhados de perto</em></h2><p>A situação da empresa na Receita, no Estado, na Prefeitura e no FGTS em um lugar só. Se algo ficar em aberto, você vê o valor e já pede o parcelamento.</p></div><canvas data-demo="debitos" width="940" height="960" role="img" aria-label="Demonstração do monitoramento fiscal, com débitos e guias vencidas"></canvas></section>
+  <section class="item"><div class="tx"><h2>Parcelamento de tributos <em>sem surpresa</em></h2><p>Quantas parcelas já foram pagas, quanto é a próxima e em que dia ela vence.</p></div><canvas data-demo="parcelas" width="940" height="960" role="img" aria-label="Demonstração de um parcelamento, com parcelas pagas e próximo vencimento"></canvas></section>
+  <section class="item"><div class="tx"><h2>DRE e resultado <em>sem complicação</em></h2><p>Quanto entrou, quanto foi para impostos, quanto custou operar e o que sobrou.</p></div><canvas data-demo="dre" width="940" height="960" role="img" aria-label="Demonstração do resultado do mês: receita, impostos, custos e resultado"></canvas></section>
+  <section class="item"><div class="tx"><span class="breve">Em breve</span><h2>Sua nota em <em>4 passos</em></h2><p>Escolha a empresa, o cliente, o serviço e o valor. Se a nota se repete, programe: todo mês, no dia marcado, ela aparece pronta para você conferir e emitir.</p></div><canvas data-demo="nota" width="940" height="960" role="img" aria-label="Demonstração da emissão de nota em quatro passos, com programação mensal"></canvas></section>
+  <section class="item"><div class="tx"><h2>Chame a equipe e <em>acompanhe tudo</em></h2><p>Cada pedido tem número, histórico e situação. Você responde, encerra, reabre e avalia o atendimento.</p></div><canvas data-demo="equipe" width="940" height="960" role="img" aria-label="Demonstração de um pedido, da abertura à avaliação"></canvas></section>
+</div>
+<section class="entrar"><div class="w"><h2>Como entrar</h2>
+  <ol><li><p>A STARQIA libera o e-mail que você já usa no Onvio.</p></li><li><p>Você recebe o convite e cria a sua senha.</p></li><li><p>Pronto: use no computador ou no celular.</p></li></ol>
+  <p class="nota">Seus documentos continuam guardados no Onvio. O portal mostra a situação e abre cada arquivo no lugar certo.</p>
+  <div class="acoes"><a class="bt p" href="https://portal-starqia.web.app">Abrir o portal</a><a class="bt" href="https://wa.me/5511981590299" target="_blank" rel="noopener">Falar com a STARQIA</a></div></div></section>
+</main>
+<footer><div class="w"><p>STARQIA Soluções Contábeis. As telas desta página são ilustrativas, com dados fictícios.</p></div></footer>
+<script type="module">
+import { demonstracao } from './demonstracao.js';
+document.querySelectorAll('canvas[data-demo]').forEach(c => demonstracao(c, [c.dataset.demo], { segundos: 7 }));
+</script>
+</body>
+</html>
